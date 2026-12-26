@@ -1,4 +1,4 @@
-const CACHE = "pdr-v3";
+const CACHE = "pdr-v4";
 const CORE = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./exercises.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"];
