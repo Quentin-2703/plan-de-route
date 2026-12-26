@@ -1,13 +1,13 @@
 {
   "name": "Plan de route",
   "short_name": "Plan de route",
-  "description": "Mon suivi journalier : habitudes, tâches, séries et niveaux.",
+  "description": "Mes 3 tâches du jour, mes objectifs de la semaine et mon bilan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B1A1E",
-  "theme_color": "#0B1A1E",
+  "background_color": "#2B59C3",
+  "theme_color": "#2B59C3",
   "lang": "fr",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
