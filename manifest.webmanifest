@@ -1,14 +1,14 @@
 {
   "name": "Plan de route",
   "short_name": "Plan de route",
-  "description": "Mes 3 tâches du jour, mes objectifs de la semaine et mon bilan.",
+  "description": "My weekly goals, workouts and weekly review.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#14265E",
   "theme_color": "#14265E",
-  "lang": "fr",
+  "lang": "en",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
