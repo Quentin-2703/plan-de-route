@@ -465,7 +465,7 @@ function greeting(){
     <button class="btn" id="saveHab">Save</button>
     <div class="sect">Food and Apple Watch</div>
     <button class="btn ghost" id="setGoal">Calorie goal</button>
-    <button class="btn ghost" id="setWatch">Connect my Apple Watch</button>
+    <button class="btn ghost" id="setWatch">Apple Watch, automatic (optional)</button>
     <div class="sect">Account</div>
     <p class="muted" id="who"></p>
     <button class="btn danger" id="logout">Sign out</button>
@@ -770,8 +770,10 @@ const sum=(l,k)=>l.reduce((a,i)=>a+(+i[k]||0),0);
 const make=(f,g)=>({n:f.n,g:Math.round(g),k:Math.round(f.k*g/100),p:+(f.p*g/100).toFixed(1),c:+(f.c*g/100).toFixed(1),f:+(f.f*g/100).toFixed(1)});
 const lastWeight=()=>{const k=Object.keys(days).filter(i=>typeof days[i].weight==='number').sort().at(-1);return k?days[k].weight:null};
 /* objectif : fixé à la main, ou estimé (Mifflin-St Jeor). Avec la montre, on part du repos et on ajoute ce qui est brûlé. */
-function budget(id){
-  const c=game.food;if(!c)return null;const burned=energy[id];
+/* brûlé : la montre si elle est reliée, sinon le chiffre tapé à la main */
+const burnOf=id=>energy[id]??((days[id]&&days[id].habits)||{})._burn;
+function budget(id,plain){
+  const c=game.food;if(!c)return null;const burned=plain?undefined:burnOf(id);
   if(c.mode==='manual')return{base:c.goal,burned,total:c.goal+(burned&&c.add?burned:0)};
   const w=lastWeight()||c.w;if(!w)return null;const y=+id.slice(0,4)-c.y,rest=10*w+6.25*c.h-5*y+(c.x==='m'?5:-161);
   const t=burned!=null?rest*1.1+c.adj+burned:rest*1.45+c.adj;return{base:Math.round(rest*1.1+c.adj),burned,total:Math.max(FLOOR,Math.round(t/10)*10)}}
@@ -785,10 +787,10 @@ function renderFuel(){
   const T=today(),d=get(cur),all=itemsOf(d),eat=sum(all,'k'),b=budget(cur);
   $('fname').textContent=dayTitle(cur);$('fnext').style.visibility=cur>=T?'hidden':'visible';
   const left=b?b.total-eat:null,p=b?Math.min(1,eat/b.total):0,R=62,C=2*Math.PI*R,arc=.78;
-  const linked=!!game.watch||energy[cur]!=null;
+  const linked=!!game.watch,burn=burnOf(cur);
   $('fuel').innerHTML='<div class="g"><svg viewBox="0 0 148 148" aria-hidden="true"><g transform="rotate(130 74 74)" fill="none" stroke-width="13" stroke-linecap="round"><circle cx="74" cy="74" r="'+R+'" stroke="#ffffff2b" stroke-dasharray="'+C*arc+' '+C+'"/>'+(p>.005?'<circle cx="74" cy="74" r="'+R+'" stroke="#FFC72C" stroke-dasharray="'+C*arc*p+' '+C+'"/>':'')+'</g></svg><div><b>'+(b?nf(Math.abs(left)):nf(eat))+'</b><span>'+(b?(left>=0?'kcal left':'kcal over'):'kcal eaten')+'</span></div></div>'+
    '<dl><div><dt>Eaten</dt><dd>'+nf(eat)+'</dd></div><div><dt>Burned</dt><dd id="fburn"></dd></div><div><dt>Goal</dt><dd id="fbud"></dd></div></dl><p class="fuelmsg" id="fmsg"></p>';
-  const fb=$('fburn');if(energy[cur]!=null)fb.textContent=nf(energy[cur]);else if(linked)fb.textContent='no data';else{const x=document.createElement('button');x.textContent='Connect Watch';x.onclick=watchSheet;fb.append(x)}
+  {const x=document.createElement('button');x.textContent=burn!=null?nf(burn):'Type it';x.setAttribute('aria-label',burn!=null?nf(burn)+' burned, change':'Type the calories burned');x.onclick=burnSheet;$('fburn').append(x)}
   const g=$('fbud');if(b)g.textContent=nf(b.total);else{const x=document.createElement('button');x.textContent='Set it';x.onclick=goalSheet;g.append(x)}
   $('fmsg').textContent=!all.length?(cur===T?'Tank is empty. Add your first meal.':'Nothing logged that day.'):!b?'Set a goal to see what is left.':left<0?'One day decides nothing. The week is what counts.':left<250?'Nicely fuelled.':sum(all,'p')<40&&all.length>3?'Some protein would help tonight.':'Plenty of fuel left.';
   if(linked&&cur===T&&game.watch&&!DEMO){const a=document.createElement('a');a.href='shortcuts://run-shortcut?name='+encodeURIComponent('Plan de route');a.textContent='Update from my Watch';a.style.cssText='color:#8DB2FF;font-weight:700;display:inline-block;padding:8px 0 0';$('fmsg').append(document.createElement('br'),a)}
@@ -907,22 +909,30 @@ async function scanSheet(k){
 /* ---------- objectif ---------- */
 function goalSheet(){
   const c=game.food||{},w=lastWeight();
-  sheet('Calorie goal','<div class="chips"><button id="gA">Estimate it</button><button id="gB">I know my number</button></div><div id="gC"><div class="row2"><label>Height in cm<input class="fld" id="gh" inputmode="numeric"></label><label>Year of birth<input class="fld" id="gy" inputmode="numeric"></label></div><label class="lab" id="gwL">Weight in kg<input class="fld" id="gw" inputmode="decimal"></label><div class="lab">Body used for the formula<div class="chips" id="gx" style="margin:0"></div></div><div class="lab">What you want<div class="chips" id="ga" style="margin:0"></div></div></div><div id="gM"><label class="lab">Calories per day<input class="fld" id="gk" inputmode="numeric"></label><div class="chips"><button id="gAdd">Add what my Watch burns</button></div></div><div class="sum" id="gS"><b></b><span></span></div><button class="btn" id="gOk">Save my goal</button><p class="muted">An estimate from a standard formula, not medical advice. The app never suggests less than '+nf(FLOOR)+' kcal: going lower is something to plan with a doctor or dietitian.</p>');
+  sheet('Calorie goal','<div class="chips"><button id="gA">Estimate it</button><button id="gB">I know my number</button></div><div id="gC"><div class="row2"><label>Height in cm<input class="fld" id="gh" inputmode="numeric"></label><label>Year of birth<input class="fld" id="gy" inputmode="numeric"></label></div><label class="lab" id="gwL">Weight in kg<input class="fld" id="gw" inputmode="decimal"></label><div class="lab">Body used for the formula<div class="chips" id="gx" style="margin:0"></div></div><div class="lab">What you want<div class="chips" id="ga" style="margin:0"></div></div></div><div id="gM"><label class="lab">Calories per day<input class="fld" id="gk" inputmode="numeric"></label><div class="chips"><button id="gAdd">Add what I burn</button></div></div><div class="sum" id="gS"><b></b><span></span></div><button class="btn" id="gOk">Save my goal</button><p class="muted">An estimate from a standard formula, not medical advice. The app never suggests less than '+nf(FLOOR)+' kcal: going lower is something to plan with a doctor or dietitian.</p>');
   let mode=c.mode||'auto',x=c.x||'m',adj=c.adj??0,add=c.add??true;$('gh').value=c.h||'';$('gy').value=c.y||'';$('gw').value=w||c.w||'';$('gk').value=c.goal||'';$('gwL').classList.toggle('hidden',!!w);
   const read=()=>{const n=i=>parseFloat($(i).value.replace(',','.'));if(mode==='manual'){const g=Math.round(n('gk'));return g>=800&&g<=6000?{...c,mode,goal:Math.max(FLOOR,g),add}:null}
     const h=n('gh'),y=n('gy'),kg=w||n('gw'),age=+today().slice(0,4)-y;return h>=120&&h<=230&&age>=18&&age<=100&&kg>=35&&kg<=300?{...c,mode:'auto',h,y,w:kg,x,adj}:null};
   const chips=(id,l,get,set)=>{$(id).innerHTML='';l.forEach(([v,n])=>{const b=document.createElement('button');b.textContent=n;b.className=get()===v?'on':'';b.onclick=()=>{set(v);dr()};$(id).append(b)})};
   const dr=()=>{$('gA').className=mode==='auto'?'on':'';$('gB').className=mode==='manual'?'on':'';$('gC').classList.toggle('hidden',mode!=='auto');$('gM').classList.toggle('hidden',mode!=='manual');$('gAdd').className=add?'on':'';
     chips('gx',[['m','Male'],['f','Female']],()=>x,v=>x=v);chips('ga',[[-300,'Lose slowly'],[0,'Stay steady'],[250,'Build muscle']],()=>adj,v=>adj=v);
-    const r=read(),o=game.food;let t='',u='Fill in the fields above.';if(r){game.food=r;const e=energy;energy={};const b=budget(today());energy=e;game.food=o;if(b){t=nf(b.total)+' kcal';u=mode==='auto'?(game.watch?'On a normal day. With your Watch, it follows what you really burn.':'On a normal day.'):(+$('gk').value<FLOOR?'Raised to '+nf(FLOOR)+' kcal, the lowest this app goes.':'Your own number.')}}
+    const r=read(),o=game.food;let t='',u='Fill in the fields above.';if(r){game.food=r;const b=budget(today(),true);game.food=o;if(b){t=nf(b.total)+' kcal';u=mode==='auto'?'On a normal day. It adapts when you enter what you burned.':(+$('gk').value<FLOOR?'Raised to '+nf(FLOOR)+' kcal, the lowest this app goes.':'Your own number.')}}
     $('gS').querySelector('b').textContent=t||'…';$('gS').querySelector('span').textContent=u;$('gOk').disabled=!r};
   $('gA').onclick=()=>{mode='auto';dr()};$('gB').onclick=()=>{mode='manual';dr()};$('gAdd').onclick=()=>{add=!add;dr()};['gh','gy','gw','gk'].forEach(i=>$(i).oninput=dr);dr();
   $('gOk').onclick=()=>{const r=read();if(!r)return;saveGame({...game,food:r});closeSheet();toast('Goal saved')};
 }
+function burnSheet(){
+  const id=cur,auto=energy[id]!=null,v=burnOf(id);
+  sheet('Calories burned','<ol class="steps" style="margin-bottom:18px"><li>Open the <b>Fitness</b> app on your iPhone (<b>Forme</b> in French).</li><li>Look at the red ring, <b>Move</b> (<b>Bouger</b>). It shows something like <b>412/600</b>.</li><li>Type the first number here.</li></ol><label class="lab">Calories burned<input class="fld" id="bk" inputmode="numeric" style="font-size:26px;font-weight:900;text-align:center"></label><button class="btn" id="bOk">Save</button><p class="muted">Best done in the evening, when the day is almost over. You can change it at any time.</p><button class="lnk" id="bAuto">Send it automatically instead (advanced)</button>');
+  $('bk').value=v??'';if(auto){$('bk').disabled=true;$('bOk').disabled=true;$('bOk').textContent='Already sent by your Watch'}
+  $('bOk').onclick=()=>{const t=$('bk').value.trim(),n=Math.round(parseFloat(t.replace(',','.')));if(t&&!(n>=0&&n<=10000)){toast('Type a number, for example 412');return}
+    const x=structuredClone(get(id));if(t)x.habits._burn=n;else delete x.habits._burn;closeSheet();commit(x);buzz()};
+  $('bAuto').onclick=watchSheet;
+}
 /* ---------- Apple Watch, par un raccourci iPhone ---------- */
 async function watchSheet(){
   const url=(CFG.SUPABASE_URL||'https://example.supabase.co')+'/functions/v1/energy';
-  sheet('Connect my Apple Watch','<p style="margin:0 0 12px">A web app cannot read Apple Health directly. A small shortcut on your iPhone sends one number: the active calories of the day.</p><p class="muted" id="wS">Preparing your key…</p><div id="wB" class="hidden"><div class="lab">Address<div class="key" style="margin:0"><code id="wU"></code><button data-c="wU">Copy</button></div></div><div class="lab">Your personal key<div class="key" style="margin:0"><code id="wK"></code><button data-c="wK">Copy</button></div></div><div class="sect"><div>In the Shortcuts app</div></div><ol class="steps"><li>Create a shortcut named <b>Plan de route</b>.</li><li>Add <b>Find Health Samples</b>: type <b>Active Energy</b>, start date <b>is today</b>, source <b>your Apple Watch</b>.</li><li>Add <b>Calculate Statistics</b>: <b>Sum</b> of the health samples.</li><li>Add <b>Get Contents of URL</b> and paste the address. Method <b>POST</b>, request body <b>JSON</b>, with two text fields: <b>key</b> (paste your key) and <b>kcal</b> (choose the Statistics result).</li><li>Run it once and allow access. It answers with the calories saved.</li><li>In Automation, run it at a few times of the day, without asking. The iPhone has to be unlocked to read Health.</li></ol><button class="btn" id="wOk">I have done it</button><button class="btn danger" id="wNo">Remove my key</button></div>');
+  sheet('Connect my Apple Watch','<p style="margin:0 0 12px"><b>Optional.</b> You can simply type the number from the Fitness app. This only saves you the typing. A web app cannot read Apple Health directly. A small shortcut on your iPhone sends one number: the active calories of the day.</p><p class="muted" id="wS">Preparing your key…</p><div id="wB" class="hidden"><div class="lab">Address<div class="key" style="margin:0"><code id="wU"></code><button data-c="wU">Copy</button></div></div><div class="lab">Your personal key<div class="key" style="margin:0"><code id="wK"></code><button data-c="wK">Copy</button></div></div><div class="sect"><div>In the Shortcuts app</div></div><ol class="steps"><li>Create a shortcut named <b>Plan de route</b>.</li><li>Add <b>Find Health Samples</b>: type <b>Active Energy</b>, start date <b>is today</b>, source <b>your Apple Watch</b>.</li><li>Add <b>Calculate Statistics</b>: <b>Sum</b> of the health samples.</li><li>Add <b>Get Contents of URL</b> and paste the address. Method <b>POST</b>, request body <b>JSON</b>, with two text fields: <b>key</b> (paste your key) and <b>kcal</b> (choose the Statistics result).</li><li>Run it once and allow access. It answers with the calories saved.</li><li>In Automation, run it at a few times of the day, without asking. The iPhone has to be unlocked to read Health.</li></ol><button class="btn" id="wOk">I have done it</button><button class="btn danger" id="wNo">Remove my key</button></div>');
   document.querySelectorAll('#sheet [data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch(e){toast('Hold the text to copy it')}});
   const done=t=>{if(!$('wB'))return;$('wS').classList.add('hidden');$('wB').classList.remove('hidden');$('wU').textContent=url;$('wK').textContent=t};
   if(DEMO){done('your-key-appears-in-the-real-app')}
