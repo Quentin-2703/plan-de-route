@@ -38,5 +38,6 @@ const CARDIO_TYPES=[
 // two frames, start and end of the movement; CSS swaps them
 const BASE=window.PDR_IMG||(k=>'img/'+k+'.webp');
 const draw=k=>'<img src="'+BASE(k+'-1')+'" alt="" loading="lazy">'+(k==='plank'?'':'<img src="'+BASE(k+'-2')+'" alt="" loading="lazy">');
-window.PDR_SPORT={PROGRAMS,CARDIO_TYPES,draw};
+const pic=k=>'<img src="'+BASE(/-\d$/.test(k)?k:k+'-1')+'" alt="">'+(/-\d$/.test(k)?'':'<img src="'+BASE(k+'-2')+'" alt="">');
+window.PDR_SPORT={PROGRAMS,CARDIO_TYPES,draw,pic};
 })();

@@ -97,6 +97,56 @@ h1,h2{line-height:1.1;margin:0;font-weight:900}
 .ready{display:block;width:100%;text-align:left;border:0;border-radius:18px;background:#3459BD;color:#fff;padding:16px;margin-top:18px;font-weight:900;font-size:18px;line-height:1.2}
 .ready small{display:block;font-weight:400;font-size:14px;margin-top:4px}
 
+/* mission, avatar, journey */
+.ava{width:52px;height:52px;border-radius:15px;border:0;padding:0;overflow:hidden;flex:none;position:relative}
+.ava svg{width:100%;height:100%;display:block}
+.mission{background:var(--night);color:#fff;border-radius:20px;overflow:hidden;position:relative;margin-top:16px}
+.mission .m{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:8px;padding:18px 14px 12px 18px;align-items:center}
+.mission .n{font-weight:900;font-size:62px;line-height:.95;letter-spacing:-.02em}
+.mission .t{font-weight:900;font-size:20px;line-height:1.15;margin-top:2px}
+.mission .h{font-size:14px;color:#B9C6EC;margin-top:6px}
+.mission .k{font-size:14px;font-weight:700;color:#B9C6EC;margin-bottom:8px}
+.mission .p{width:136px;height:136px;position:relative}
+.mission .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mission .p img+img{animation:swap 2.4s infinite}.mission .p img:first-child:not(:last-child){animation:swap 2.4s -1.2s infinite}
+.mission .p svg{width:104px;height:104px;margin:16px}
+.mission .b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 14px 14px}
+.mission .b button{border:0;border-radius:14px;min-height:50px;font-weight:900;padding:0 16px}
+.mission .go{background:#FFC72C;color:#14265E}.mission .sw{background:#ffffff1f;color:#fff}
+.mission.done .b{grid-template-columns:1fr}.mission.done{background:light-dark(#157A4F,#17553A)}.mission.done .k,.mission.done .h{color:#D5F3E4}.mission.done .go{background:#ffffff26;color:#fff}
+.hero{position:relative;height:300px;border-radius:22px;overflow:hidden;color:#fff}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .me{position:absolute;left:0;bottom:-8px;width:min(52%,210px)}.hero .me svg{display:block;width:100%}
+.hero .tx{position:absolute;left:18px;top:16px;right:18px;text-shadow:0 1px 10px #0006}
+.hero h1{font-size:33px}.hero .tx p{margin:4px 0 0;font-weight:700}
+.hero.pop .me{animation:rise .7s cubic-bezier(.2,1.3,.4,1)}@keyframes rise{from{transform:translateY(60%)}}
+.stats{display:grid;gap:14px}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:baseline}
+.stat b{font-size:17px}.stat b small{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.stat strong{font-size:25px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.stat u{grid-column:1/-1;height:12px;border-radius:6px;background:var(--card2);overflow:hidden;text-decoration:none}
+.stat u i{display:block;height:100%;border-radius:6px}
+.pass{background:#14265E;color:#fff;border-radius:20px;overflow:hidden}
+.pass .x{padding:16px 18px 0}.pass h3{margin:0;font-size:23px;font-weight:900;line-height:1.1}.pass p{margin:6px 0 0;color:#C5D1F3;font-size:15px}
+.pass svg{display:block;width:100%}
+.ranks{display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px 10px 10px}
+.rk .av{width:64px;height:64px;border-radius:16px;overflow:hidden;position:relative}.rk .av svg{width:100%;height:100%;display:block}
+.rk.off .av>svg:first-child{filter:brightness(0);opacity:.28}
+.rk .av svg.lk{position:absolute;inset:16px;width:32px;height:32px}
+.rk b{display:block;font-size:17px;line-height:1.2}.rk small{color:var(--muted);font-size:13px;display:block}
+.rk.now{box-shadow:inset 0 0 0 3px var(--blue)}
+.rk input{width:100%;border:0;background:var(--card2);border-radius:10px;padding:9px 10px;margin-top:6px}
+.rk .cl{border:0;border-radius:12px;min-height:44px;padding:0 12px;font-weight:900;font-size:14px;background:#FFC72C;color:#14265E}
+.rk .cl.got{background:var(--go-soft);color:var(--go)}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.badges div{background:var(--card);border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;line-height:1.15;color:var(--muted)}
+.badges b{display:block;font-size:15px;color:var(--ink)}.badges .won{background:#FFC72C;color:#14265E}.badges .won b{color:#14265E}
+.statsel{border:0;background:var(--card);border-radius:12px;min-height:46px;padding:0 6px;font-size:14px;width:92px}
+.over{position:fixed;inset:0;z-index:35;background:#0B1533;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px max(20px,env(safe-area-inset-left,0px));color:#fff;text-align:center}
+.over .hero{height:min(56vh,420px);width:100%;max-width:460px;margin:0 auto}
+.over h2{font-size:36px}.over p{margin:0;font-size:17px}.over .btn{max-width:460px;margin:0 auto;background:#FFC72C;color:#14265E}
+
 /* bilan */
 .sign{background:var(--night);color:#fff;border-radius:20px;padding:20px}
 .sign h2{font-size:27px}
@@ -131,7 +181,7 @@ h1,h2{line-height:1.1;margin:0;font-weight:900}
 
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:20;
   padding:6px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 6px) max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:center}
-.tabs .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:560px}
+.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:560px}
 .tabs button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:700;display:grid;justify-items:center;gap:2px;padding:7px 0 5px;border-radius:12px}
 .tabs svg{width:24px;height:24px}
 .tabs button.on{color:var(--blue);background:var(--blue-soft)}
@@ -201,6 +251,7 @@ details.addcardio summary{font-weight:700;cursor:pointer}
 <body>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast" role="status"></div>
+<div class="over hidden" id="over" role="dialog" aria-modal="true" aria-label="New rank"></div>
 
 <section class="login hidden" id="vLogin">
   <img src="icons/icon-192.png" alt="">
@@ -215,7 +266,7 @@ details.addcardio summary{font-weight:700;cursor:pointer}
 
 <div class="wrap hidden" id="vApp">
   <div class="top">
-    <div class="lvl" id="lvl" aria-label="Level">1</div>
+    <button class="ava" id="ava" aria-label="Open Journey"></button>
     <div class="xpbox"><div class="row"><b id="xpTxt"></b><span id="xpNext"></span></div><div class="xpbar"><i id="xpBar" style="width:0"></i></div></div>
     <button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span class="syncdot" id="sync"></span></button>
   </div>
@@ -225,6 +276,7 @@ details.addcardio summary{font-weight:700;cursor:pointer}
     <div class="road" id="road"></div>
     <button class="shootsw" id="shoot"><span class="sw"></span><span><b>Shoot day</b><small id="shootTxt"></small></span></button>
     <button class="ready hidden" id="ready">Your weekly review is ready<small id="readyTxt"></small></button>
+    <div class="mission" id="mission"></div>
     <div class="sect"><div>This week's goals</div><span id="habSub"></span></div>
     <div id="habs"></div>
     <div class="sect"><div>Weight</div></div>
@@ -241,6 +293,19 @@ details.addcardio summary{font-weight:700;cursor:pointer}
     <div class="card"><select class="progsel" id="progEx" aria-label="Exercise to track"></select><div id="progBox"></div></div>
   </section>
 
+  <section id="tJourney" class="hidden">
+    <div class="hero" id="hero"></div>
+    <div class="sect"><div>Your stats</div><span>this year</span></div>
+    <div class="card stats" id="stats"></div>
+    <div class="sect"><div>Climb of the month</div><span id="passSub"></span></div>
+    <div class="pass" id="climb"></div>
+    <div class="sect"><div>Ranks and rewards</div></div>
+    <p class="muted" style="margin:0 0 12px">Write what you will treat yourself to at each rank.</p>
+    <div class="ranks" id="ranks"></div>
+    <div class="sect"><div>Climbs of the year</div></div>
+    <div class="badges" id="badges"></div>
+  </section>
+
   <section id="tBilan" class="hidden">
     <div class="dayhead"><button id="wprev" aria-label="Previous week">‹</button><h1 class="dname" id="wname"></h1><button id="wnext" aria-label="Next week">›</button></div>
     <div class="sign" id="sign"></div>
@@ -251,13 +316,13 @@ details.addcardio summary{font-weight:700;cursor:pointer}
     <div class="cal" id="cal"></div>
     <p class="legend">The stronger the blue, the more goals you ticked. A yellow square marks a shoot day.</p>
     <div class="sect"><div id="yname"></div></div>
-    <div class="facts" id="year" style="margin-top:0"></div>
+    <div class="facts" id="year" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))"></div>
   </section>
 
   <section id="tSet" class="hidden">
     <h1 class="dname" style="text-align:left">Settings</h1>
     <div class="sect">Weekly goals</div>
-    <p class="muted" style="margin:0 0 12px">Set how many times a week. Three or four goals is a pace you can keep.</p>
+    <p class="muted" style="margin:0 0 12px">Set how many times a week. Three or four goals is a pace you can keep. Each one feeds a stat in Journey.</p>
     <div id="habEdit"></div>
     <button class="btn ghost" id="addHab">Add a goal</button>
     <button class="btn" id="saveHab">Save</button>
@@ -270,6 +335,7 @@ details.addcardio summary{font-weight:700;cursor:pointer}
 
 <nav class="tabs hidden" id="tabs"><div class="in">
   <button data-t="tToday" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg>Today</button>
+  <button data-t="tJourney"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.500-13 4 7 2-3.500L21 20z"/></svg>Journey</button>
   <button data-t="tSport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Sport</button>
   <button data-t="tBilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Review</button>
 </div></nav>
@@ -277,11 +343,13 @@ details.addcardio summary{font-weight:700;cursor:pointer}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="exercises.js"></script>
+<script src="game.js"></script>
 <script>
 const CFG=window.PDR_CONFIG||{}, DEMO=!!window.PDR_DEMO;
 /* Un objectif = une habitude + un nombre de fois par semaine (goal). */
 const DEFAULT_HABITS=[{key:"sport",label:"Sport",goal:3},{key:"sommeil",label:"Sleep 7h",goal:5},{key:"lecture",label:"Reading",goal:4}];
-const XP_ITEM=10, XP_SPORT=20, XP_GOAL=30, XP_WEEK=60, XP_LEVEL=300;
+const XP_ITEM=10, XP_SPORT=20, XP_GOAL=30, XP_WEEK=60, XP_LEVEL=300, XP_MISSION=20, XP_PASS=150;
+const GAME=window.PDR_GAME,{RANKS,rankOf}=GAME;
 const V2_START='2026-12-26'; // rodage jusqu'au 31 décembre, puis chaque 1er janvier repart de zéro
 const CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const $=id=>document.getElementById(id);
@@ -289,7 +357,7 @@ const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
-const today=()=>iso(new Date());
+const today=()=>window.PDR_TODAY||iso(new Date());
 const monday=s=>addDays(s,-((parse(s).getDay()+6)%7));
 const weekOf=m=>Array.from({length:7},(_,i)=>addDays(m,i));
 const fmtDay=(s,o)=>parse(s).toLocaleDateString('en-GB',o);
@@ -301,6 +369,8 @@ const LS={get(k,d){if(DEMO)return d;try{return JSON.parse(localStorage.getItem(k
 const EN={'Sommeil 7h':'Sleep 7h','Lecture':'Reading'};
 const asGoals=l=>Array.isArray(l)&&l.length&&l.every(h=>Number.isInteger(h.goal))?l.map(h=>({...h,label:EN[h.label]||h.label})):structuredClone(DEFAULT_HABITS);
 let days=LS.get('pdr_days',{}), pending=LS.get('pdr_pending',{}), habits=asGoals(LS.get('pdr_habits',null));
+const REWARDS=['','A good restaurant','A new game','New gear','A trip'];
+let game=LS.get('pdr_game',{});
 let cur=today(), lastToday=cur, calMonth=cur.slice(0,7), bWeek=monday(cur), sb=null, user=null, draft=[];
 
 const blank=id=>({date:id,habits:{},tasks:[0,1,2].map(()=>({text:'',done:false})),weight:null});
@@ -323,18 +393,33 @@ function weekStreak(key){
     if(h.goal===0)continue;if(h.met)n++;else if(i>0)break}
   return n}
 const seasonStart=()=>{const y=today().slice(0,4)+'-01-01';return y>V2_START?y:V2_START};
-function dayXP(d){const sp=d.habits&&d.habits._sport;return points(d)*XP_ITEM+(sp&&sp.done?XP_SPORT:0)}
+const missionDone=d=>!!(d&&d.habits&&d.habits._mission&&d.habits._mission.done);
+function dayXP(d){const sp=d.habits&&d.habits._sport;return points(d)*XP_ITEM+(sp&&sp.done?XP_SPORT:0)+(missionDone(d)?XP_MISSION:0)}
+/* Le col du mois : le défi tourne, et baisse avec les jours de tournage. */
+function passOf(month){
+  const[y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate(),ds=Array.from({length:n},(_,i)=>days[month+'-'+pad(i+1)]).filter(Boolean);
+  const kinds=[...habits.map(h=>({base:h.goal*4,what:h.label,f:d=>d.habits[h.key]===true})),{base:20,what:'missions',f:missionDone}],k=kinds[(m-1)%kinds.length];
+  const target=Math.max(1,Math.round(k.base*(n-ds.filter(isShoot).length)/n)),count=ds.filter(k.f).length;
+  return{i:m-1,what:k.what,target,count,p:Math.min(1,count/target),won:count>=target}}
+const STATS={strength:['Strength','#F0705A'],energy:['Energy','#2FA873'],mind:['Mind','#5C8AF0']};
+const statOf=h=>h.stat||({sport:'strength',sommeil:'energy',lecture:'mind'}[h.key]||'mind');
+/* Une semaine tenue vaut 10 points par stat, une mission 2 : rien à saisir en plus. */
+function statPts(from,to){const o={strength:0,energy:0,mind:0};
+  Object.values(days).forEach(d=>{if(d.date<from||d.date>to)return;habits.forEach(h=>{if(d.habits[h.key]===true)o[statOf(h)]+=10/h.goal});if(missionDone(d)&&o[d.habits._mission.stat]!==undefined)o[d.habits._mission.stat]+=2});
+  return o}
 function totalXP(){
   const s=seasonStart(),T=today();let xp=0;
   Object.values(days).forEach(d=>{if(d.date>=s&&d.date<=T)xp+=dayXP(d)});
   for(let m=monday(s)<s?addDays(monday(s),7):s;m<=T;m=addDays(m,7)){const w=weekStats(m),won=w.habits.filter(h=>h.goal&&h.met).length;xp+=won*XP_GOAL;if(won&&w.met===w.habits.length)xp+=XP_WEEK}
-  return xp}
+  for(let m=s.slice(0,7);m<=T.slice(0,7);m=shift(m,1))if(m>='2027-01'&&passOf(m).won)xp+=XP_PASS;
+  return xp+(window.PDR_BONUS||0)}
+const levelNow=()=>Math.floor(totalXP()/XP_LEVEL)+1;
 
 /* ---------- affichage ---------- */
 function renderTop(){
   const xp=totalXP(),l=Math.floor(xp/XP_LEVEL)+1,y=today().slice(0,4);
-  $('lvl').textContent=l;$('lvl').setAttribute('aria-label','Level '+l);
-  $('xpTxt').textContent='Level '+l+(y==='2026'?', warm-up':'');
+  const rk=rankOf(l);if($('ava').dataset.r!==String(rk)){$('ava').dataset.r=rk;$('ava').style.background=RANKS[rk].glow;$('ava').innerHTML=GAME.avatar(rk)}
+  $('xpTxt').textContent='Level '+l+', '+(y==='2026'?'warm-up':RANKS[rk].name);
   $('xpNext').textContent=(XP_LEVEL-xp%XP_LEVEL)+' XP to level '+(l+1);
   $('xpBar').style.width=(xp%XP_LEVEL/XP_LEVEL*100)+'%';
 }
@@ -361,6 +446,45 @@ function renderHabs(){
     if(h.key==='sport'&&on){const l=document.createElement('button');l.className='lnk';l.textContent='Log the workout details';l.onclick=()=>show('tSport');box.appendChild(l)}
   });
 }
+function renderMission(){
+  const d=get(cur),mi=d.habits._mission||{},done=!!mi.done,m=GAME.missionFor(cur,mi.swap||0,levelNow(),isShoot(d)),n=done?mi.n:m.n,name=done?mi.name:m.name,art=done?mi.art:m.art,el=$('mission');
+  el.className='mission'+(done?' done':'');
+  el.innerHTML='<div class="m"><div><div class="k"></div><div class="n">'+n+'</div><div class="t"></div><div class="h"></div></div><div class="p">'+(GAME.ICON[art]||SP.pic(art))+'</div></div><div class="b"><button class="go"></button><button class="sw">Swap</button></div>';
+  el.querySelector('.k').textContent=done?'Mission done':isShoot(d)?'Shoot day mission':cur===today()?"Today's mission":'Mission of the day';
+  el.querySelector('.t').textContent=name;el.querySelector('.h').textContent=done?'+'+XP_MISSION+' XP for '+STATS[mi.stat][0]:m.tip;
+  const go=el.querySelector('.go'),sw=el.querySelector('.sw');go.textContent=done?'Undo':'Done, +'+XP_MISSION+' XP';sw.classList.toggle('hidden',done);
+  go.onclick=()=>{const x=structuredClone(get(cur));if(done)x.habits._mission={swap:mi.swap||0};else{x.habits._mission={swap:mi.swap||0,done:true,id:m.id,n:m.n,name:m.name,stat:m.stat,art:m.art};buzz()}commit(x)};
+  sw.onclick=()=>{const x=structuredClone(get(cur));x.habits._mission={swap:(mi.swap||0)+1};commit.silent=true;commit(x);commit.silent=false};
+}
+const heroHTML=r=>GAME.scene(r)+'<div class="me">'+GAME.avatar(r)+'</div>';
+function renderJourney(){
+  const l=levelNow(),rk=rankOf(l),T=today(),nx=RANKS[rk+1],s0=seasonStart();
+  $('hero').innerHTML=heroHTML(rk)+'<div class="tx"><h1></h1><p></p></div>';
+  $('hero').querySelector('h1').textContent=RANKS[rk].name;
+  $('hero').querySelector('p').textContent=T<'2027-01-01'?'Your road starts on 1 January.':'Level '+l+(nx?', '+(nx.from-l)+' to '+nx.name:', top rank');
+  const all=statPts(s0,T),wk=statPts(monday(T)<s0?s0:monday(T),T),top=Math.max(20,...Object.values(all));
+  $('stats').innerHTML=Object.entries(STATS).map(([k,[n,c]])=>'<div class="stat"><b>'+n+'<small>+'+Math.round(wk[k])+' this week</small></b><strong>'+Math.round(all[k])+'</strong><u><i style="width:'+(all[k]/top*100)+'%;background:'+c+'"></i></u></div>').join('');
+  const early=T<'2027-01-01',mo=early?'2027-01':T.slice(0,7),p=passOf(mo),[nm,alt]=GAME.PASSES[p.i];
+  $('passSub').textContent=fmtDay(mo+'-01',{month:'long'});
+  $('climb').innerHTML='<div class="x"><h3></h3><p></p></div>'+GAME.climb(p.i,p.p);
+  $('climb').querySelector('h3').textContent=nm+', '+alt.toLocaleString('en-GB')+' m';
+  $('climb').querySelector('p').textContent=p.won?'Summit reached, +'+XP_PASS+' XP':p.what+': '+p.count+' of '+p.target+(p.count?', you are at '+Math.round(alt*p.p).toLocaleString('en-GB')+' m':' to reach the top');
+  const box=$('ranks');box.innerHTML='';
+  RANKS.forEach((k,i)=>{const on=i<=rk,e=document.createElement('div'),rw=(game.rewards||[])[i]||{t:REWARDS[i]};e.className='rk'+(on?'':' off')+(i===rk?' now':'');
+    e.innerHTML='<div class="av" style="background:'+(on?k.glow:'var(--card2)')+'">'+GAME.avatar(i)+(on?'':GAME.ICON.lock.replace('<svg','<svg class="lk"'))+'</div><div><b></b><small>Level '+k.from+'</small>'+(i?'<input maxlength="60" id="rw'+i+'" aria-label="Reward for '+k.name+'" placeholder="Your reward" autocomplete="off">':'')+'</div>'+(i&&on?'<button class="cl'+(rw.got?' got':'')+'">'+(rw.got?'Enjoyed':'Claim')+'</button>':'');
+    e.querySelector('b').textContent=k.name;
+    if(i){const inp=e.querySelector('input');inp.value=rw.t||'';const put=x=>{const a=RANKS.map((_,j)=>(game.rewards||[])[j]||{t:REWARDS[j]});a[i]={...a[i],...x};saveGame({...game,rewards:a})};
+      inp.onchange=()=>put({t:inp.value.trim()});inp.onkeydown=ev=>{if(ev.key==='Enter')inp.blur()};
+      const c=e.querySelector('.cl');if(c)c.onclick=()=>{const g=!rw.got;put({got:g});if(g){toast('Enjoy it, you earned it');confetti()}renderJourney()}}
+    box.appendChild(e)});
+  const yr=mo.slice(0,4);
+  $('badges').innerHTML=GAME.PASSES.map(([n,a],i)=>{const k=yr+'-'+pad(i+1),w=k<=T.slice(0,7)&&passOf(k).won;return'<div class="'+(w?'won':'')+'"><b>'+fmtDay(k+'-01',{month:'short'})+'</b>'+n+'</div>'}).join('');
+}
+function rankUp(r){
+  const rw=((game.rewards||[])[r]||{t:REWARDS[r]}).t,o=$('over');
+  o.innerHTML='<div class="hero pop">'+heroHTML(r)+'</div><h2></h2><p></p><button class="btn">Keep going</button>';
+  o.querySelector('h2').textContent='New rank: '+RANKS[r].name;o.querySelector('p').textContent=RANKS[r].line+(rw?' Your reward: '+rw+'.':'');
+  o.classList.remove('hidden');const b=o.querySelector('button');b.onclick=()=>o.classList.add('hidden');b.focus();confetti()}
 function renderToday(){
   const d=get(cur),T=today(),sh=isShoot(d);
   $('dname').textContent=dayTitle(cur);
@@ -372,6 +496,7 @@ function renderToday(){
   const wd=parse(T).getDay(),bw=wd===0?monday(T):wd===1?addDays(T,-7):null,w=bw&&weekStats(bw);
   $('ready').classList.toggle('hidden',!(w&&w.any&&cur===T));
   if(w){$('readyTxt').textContent=w.met+' of '+w.habits.length+' goals reached';$('ready').onclick=()=>{bWeek=bw;show('tBilan')}}
+  renderMission();
   renderHabs();
   renderWeightRow();
 }
@@ -404,7 +529,7 @@ function renderBilan(){
   // année affichée
   const yd=Object.values(days).filter(d=>d.date.startsWith(y+'-')&&d.date<=T&&(points(d)||isShoot(d)));
   $('yname').textContent='Year '+y;
-  facts('year',[[yd.length,'days tracked'],[yd.filter(d=>d.habits.sport===true).length,'workouts'],[yd.filter(isShoot).length,yd.filter(isShoot).length===1?'shoot day':'shoot days']]);
+  facts('year',[[yd.length,'days tracked'],[yd.filter(d=>d.habits.sport===true).length,'workouts'],[yd.filter(missionDone).length,'missions done'],[yd.filter(isShoot).length,yd.filter(isShoot).length===1?'shoot day':'shoot days']]);
 }
 function facts(id,l){$(id).innerHTML=l.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')}
 function renderWeight(){
@@ -423,10 +548,11 @@ function renderSettings(){
   const box=$('habEdit');box.innerHTML='';
   draft.forEach((h,i)=>{
     const r=document.createElement('div');r.className='set-row';
-    r.innerHTML='<input maxlength="40" aria-label="Goal name"><div class="step"><button aria-label="Less">−</button><b></b><button aria-label="More">+</button></div><button class="del" aria-label="Delete">×</button>';
+    r.innerHTML='<input maxlength="40" aria-label="Goal name"><div class="step"><button aria-label="Less">−</button><b></b><button aria-label="More">+</button></div><select class="statsel" aria-label="Stat it feeds">'+Object.entries(STATS).map(([k,v])=>'<option value="'+k+'"'+(k===statOf(h)?' selected':'')+'>'+v[0]+'</option>').join('')+'</select><button class="del" aria-label="Delete">×</button>';
     const inp=r.querySelector('input'),b=r.querySelector('b'),[mi,pl]=r.querySelectorAll('.step button');
     inp.value=h.label;const s=()=>b.textContent=h.goal+'×';s();
     inp.oninput=()=>h.label=inp.value;mi.onclick=()=>{h.goal=Math.max(1,h.goal-1);s()};pl.onclick=()=>{h.goal=Math.min(7,h.goal+1);s()};
+    r.querySelector('select').onchange=e=>h.stat=e.target.value;
     r.querySelector('.del').onclick=()=>{draft.splice(i,1);renderSettings()};box.appendChild(r)});
   $('who').textContent=DEMO?'Trial version: nothing is saved.':user?'Signed in as '+user.email:'';
   $('logout').classList.toggle('hidden',DEMO);
@@ -435,7 +561,7 @@ let tab='tToday',stale=false;
 function renderAll(){
   // ne jamais redessiner sous les doigts pendant la frappe
   const a=document.activeElement;if(a&&a.tagName==='INPUT'&&$('vApp').contains(a)){stale=true;renderTop();return}
-  stale=false;renderTop();if(tab==='tToday')renderToday();if(tab==='tSport')renderSport();if(tab==='tBilan')renderBilan()}
+  stale=false;renderTop();if(tab==='tToday')renderToday();if(tab==='tSport')renderSport();if(tab==='tJourney')renderJourney();if(tab==='tBilan')renderBilan()}
 document.addEventListener('click',e=>{const x=e.target.closest('.exart');if(x)x.closest('.exc').classList.toggle('big')});
 // iOS garde le champ actif quand on touche un bouton : on valide la saisie d'abord
 document.addEventListener('click',e=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&e.target.closest('button'))a.blur()},true);
@@ -592,13 +718,15 @@ function confetti(){
 /* ---------- enregistrement et synchronisation ---------- */
 function setSync(s){$('sync').className='syncdot '+s;$('gear').title={ok:'Synced',wait:'Syncing…',off:'Offline, saved on this device'}[s]||''}
 function commit(x,quiet,noRender){
-  const mon=monday(x.date),b=weekStats(mon).habits.filter(h=>h.met).map(h=>h.key),l0=Math.floor(totalXP()/XP_LEVEL);
+  const mon=monday(x.date),b=weekStats(mon).habits.filter(h=>h.met).map(h=>h.key),l0=levelNow(),mo=x.date.slice(0,7),p0=mo>='2027-01'&&passOf(mo).won;
   x.updated_at=new Date().toISOString();
   days[x.date]=x;pending[x.date]=true;LS.set('pdr_days',days);LS.set('pdr_pending',pending);
   if(noRender||(quiet&&tab==='tToday'))renderTop();else renderAll();
-  const w=weekStats(mon),neu=w.habits.filter(h=>h.goal&&h.met&&!b.includes(h.key)),l1=Math.floor(totalXP()/XP_LEVEL);
+  const w=weekStats(mon),neu=w.habits.filter(h=>h.goal&&h.met&&!b.includes(h.key)),l1=levelNow(),p1=mo>='2027-01'&&passOf(mo).won;
   if(commit.silent){}
-  else if(l1>l0){toast('Level '+(l1+1)+' reached');confetti()}
+  else if(rankOf(l1)>rankOf(l0))rankUp(rankOf(l1));
+  else if(p1&&!p0){toast(GAME.PASSES[+mo.slice(5)-1][0]+': summit reached');confetti()}
+  else if(l1>l0){toast('Level '+l1+' reached');confetti()}
   else if(neu.length){if(w.met===w.habits.length){toast('All weekly goals reached');confetti()}else toast(neu[0].label+': weekly goal reached')}
   flush();
 }
@@ -615,6 +743,9 @@ async function flush(){
   ids.forEach(id=>{if(days[id].updated_at===rows.find(r=>r.date===id).updated_at)delete pending[id]});LS.set('pdr_pending',pending);
   Object.keys(pending).length?flush():setSync('ok');
 }
+async function saveGame(g){
+  game=g;LS.set('pdr_game',g);LS.set('pdr_game_dirty',true);if(DEMO||!sb||!user||!navigator.onLine)return;
+  const{error}=await sb.from('settings').upsert({user_id:user.id,habits,game:g});if(!error)LS.set('pdr_game_dirty',false)}
 async function pull(){
   if(DEMO||!sb||!user||!navigator.onLine)return;
   setSync('wait');
@@ -626,18 +757,21 @@ async function pull(){
   days=fresh;LS.set('pdr_days',days);
   const st=await sb.from('settings').select('habits').eq('user_id',user.id).maybeSingle();
   if(st.data){habits=asGoals(st.data.habits);LS.set('pdr_habits',habits)}
+  const gm=await sb.from('settings').select('game').eq('user_id',user.id).maybeSingle();
+  if(LS.get('pdr_game_dirty',false))saveGame(game);else if(gm.data&&gm.data.game){game=gm.data.game;LS.set('pdr_game',game)}
   renderAll();flush();
 }
 
 /* ---------- navigation ---------- */
 function show(t){
-  tab=t;['tToday','tSport','tBilan','tSet'].forEach(id=>$(id).classList.toggle('hidden',id!==t));
+  tab=t;['tToday','tJourney','tSport','tBilan','tSet'].forEach(id=>$(id).classList.toggle('hidden',id!==t));
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   spPick=null;if(t==='tSet'){draft=structuredClone(habits);renderSettings()}
   renderAll();scrollTo(0,0);
 }
 function go(id){if(id>today())return;cur=id;spPick=null;renderAll()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.t===tab&&tab==='tToday')cur=today();if(b.dataset.t==='tBilan')bWeek=monday(today());show(b.dataset.t)});
+$('ava').onclick=()=>show('tJourney');
 $('gear').onclick=()=>show(tab==='tSet'?'tToday':'tSet');
 $('prev').onclick=$('sdprev').onclick=()=>go(addDays(cur,-1));
 $('next').onclick=$('sdnext').onclick=()=>go(addDays(cur,1));
@@ -649,7 +783,7 @@ const setW=(el,id)=>{const v=parseFloat(el.value.replace(',','.')),x=structuredC
 $('w').onchange=e=>{setW(e.target,cur);renderWeightRow()};$('w').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('addHab').onclick=()=>{draft.push({key:'h'+Date.now().toString(36),label:'',goal:3});renderSettings();$('habEdit').lastChild.querySelector('input').focus()};
 $('saveHab').onclick=async()=>{
-  const l=draft.filter(h=>h.label.trim()).map(h=>({key:h.key,label:h.label.trim(),goal:h.goal}));
+  const l=draft.filter(h=>h.label.trim()).map(h=>({key:h.key,label:h.label.trim(),goal:h.goal,stat:statOf(h)}));
   if(!l.length){toast('Keep at least one goal');return}
   let error=null;if(sb&&user)({error}=await sb.from('settings').upsert({user_id:user.id,habits:l}));
   if(error){toast('No connection, try again later');return}
@@ -657,7 +791,7 @@ $('saveHab').onclick=async()=>{
 };
 $('logout').onclick=async()=>{
   await flush();if(Object.keys(pending).length){toast('Some data is not synced yet. Try again with a connection.');return}
-  await sb.auth.signOut();['pdr_days','pdr_pending','pdr_habits'].forEach(k=>localStorage.removeItem(k));location.reload()};
+  await sb.auth.signOut();['pdr_days','pdr_pending','pdr_habits','pdr_game','pdr_game_dirty'].forEach(k=>localStorage.removeItem(k));location.reload()};
 addEventListener('online',flush);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const T=today();if(T!==lastToday){if(cur===lastToday)cur=T;lastToday=T;bWeek=monday(T);calMonth=T.slice(0,7);renderAll()}pull()}});
 
