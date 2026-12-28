@@ -1,12 +1,12 @@
-/* Plan de route: ranks, missions, monthly passes, avatar and landscapes. All artwork here is drawn in code. */
+/* Plan de route: ranks, missions, monthly flights, avatar and landscapes. All artwork here is drawn in code. */
 (function(){
 /* ---------- ranks: from = level at which the rank starts ---------- */
 const RANKS=[
- {name:'Trail',from:1,line:'Every road starts with a path.',jacket:['#3F7D5C','#2C5C43'],accent:'#FFC72C',lens:['#8FD6FF','#2B6CB0'],glow:'#8FD9B0'},
- {name:'Country road',from:6,line:'You know the way out now.',jacket:['#3B6FD1','#28509E'],accent:'#FF9F5A',lens:['#FFD9A0','#E2723B'],glow:'#FFC58A'},
- {name:'Main road',from:15,line:'You keep a steady pace.',jacket:['#2C3A6B','#1D2750'],accent:'#FF7A6B',lens:['#FFB3A7','#B53A6D'],glow:'#FF9DB0'},
- {name:'Highway',from:28,line:'Nothing slows you down.',jacket:['#3C2F73','#271D52'],accent:'#5CE1E6',lens:['#A8F4FF','#3A5BE0'],glow:'#8AA6FF'},
- {name:'Summit',from:42,line:'Look back at the road.',jacket:['#F2F5FC','#B9C6E6'],accent:'#FFC72C',lens:['#FFF0B8','#E8930C'],glow:'#FFE08A'}];
+ {name:'Launch pad',from:1,line:'Every trip starts on the ground.',suit:['#FF9F5A','#D96A2B'],helmet:['#F2F5FC','#B9C6E6'],strap:'#fff',ring:'#8A97BA',ear:'#D96A2B',rim:'#14265E',lens:['#7FB4FF','#0C1A4C'],accent:'#FFC72C',glow:'#FFC28A'},
+ {name:'Orbit',from:6,line:'You left the ground.',suit:['#4F83E8','#28509E'],helmet:['#F2F5FC','#B9C6E6'],strap:'#FFC72C',ring:'#C3CFEA',ear:'#FFC72C',rim:'#14265E',lens:['#1B2E78','#060B24'],accent:'#FFC72C',glow:'#8FC4FF'},
+ {name:'Moon',from:15,line:'One small step, every day.',suit:['#EEF2FB','#AAB6D3'],helmet:['#FFFFFF','#BCC8E2'],strap:'#3459BD',ring:'#3459BD',ear:'#3459BD',rim:'#14265E',lens:['#2C3A6B','#070B1E'],accent:'#3459BD',glow:'#AEBBD8'},
+ {name:'Mars',from:28,line:'You live out here now.',suit:['#E2573F','#97301F'],helmet:['#FFF1E6','#E0AE96'],strap:'#FFE3C4',ring:'#FFC08A',ear:'#7A2E22',rim:'#5A1F1A',lens:['#FFC08A','#A8452F'],accent:'#F0705A',glow:'#FFB08A'},
+ {name:'Deep space',from:42,line:'Nobody has been this far.',suit:['#FFFFFF','#B7C4E6'],helmet:['#FFFFFF','#B7C4E6'],strap:'#FFC72C',ring:'#FFC72C',ear:'#FFC72C',rim:'#FFC72C',lens:['#FFE9A8','#7A2A5E'],accent:'#FFC72C',glow:'#7A5BE0'}];
 const rankOf=l=>{let r=0;RANKS.forEach((x,i)=>{if(l>=x.from)r=i});return r};
 
 /* ---------- missions: lo at level 1, hi at level 42 ---------- */
@@ -23,8 +23,8 @@ function missionFor(id,swap,lv,shoot){
   const pool=shoot?SHOOT:MISSIONS,[y,mo,d]=id.split('-').map(Number),n=Math.round(Date.UTC(y,mo-1,d)/864e5);
   const m=pool[(n*3+3+(swap||0))%pool.length];return{...m,n:amount(m,lv),tip:TIPS[m.unit]}}
 
-/* ---------- one pass a month, in order of altitude ---------- */
-const PASSES=[['Signal de Botrange',694],['Col de la Schlucht',1139],['Ballon d’Alsace',1171],['Col de Peyresourde',1569],['Col d’Aubisque',1709],['Mont Ventoux',1909],['Col du Tourmalet',2115],['Furka Pass',2429],['Great St Bernard',2469],['Col du Galibier',2642],['Stelvio Pass',2757],['Col de l’Iseran',2764]];
+/* ---------- one flight a month, further and further: name, colours, kind ---------- */
+const PASSES=[['Moon','#E9EDF8','#8E9AB8','craters'],['Venus','#FFE0A0','#D98A3B','bands'],['Mars','#F58A5C','#A23B26','mars'],['Mercury','#D3C3B4','#7E6B62','craters'],['Ceres','#B9C2D6','#5F6B8A','craters'],['Jupiter','#F6D2A6','#B5673F','bands'],['Saturn','#FFE3A0','#C98A4B','rings'],['Uranus','#BDF3F0','#4FA9BE','plain'],['Neptune','#7FA8FF','#2740B0','bands'],['Pluto','#E8C9A8','#8A5F4A','heart'],['Proxima Centauri','#FF7A5C','#A82B2B','star'],['Andromeda','#C9B2FF','#5C3BFF','galaxy']];
 
 /* ---------- icons ---------- */
 const I=p=>'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
@@ -35,73 +35,75 @@ const ICON={
  moon:I('<path d="M37 28A15 15 0 1 1 20 10a12 12 0 0 0 17 18zM33 8v6M30 11h6M40 17v4M38 19h4"/>'),
  lock:I('<rect x="12" y="22" width="24" height="17" rx="4"/><path d="M17 22v-5a7 7 0 0 1 14 0v5"/>')};
 
-/* ---------- avatar: a road traveller, gear grows with the rank ---------- */
+/* ---------- avatar: an astronaut, the suit changes with the rank ---------- */
 let uid=0;
+const lin=(u,a,b,x=0,y=1)=>`<linearGradient id="${u}" x1="0" y1="0" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const REFLECT=[
+ '<circle cx="122" cy="128" r="34" fill="#3E8E86"/><path d="M96 112C110 104 124 118 140 106V130H96Z" fill="#8FD9B0"/>',
+ '<ellipse cx="100" cy="142" rx="66" ry="34" fill="#4C8DF0"/><path d="M60 122C76 112 92 122 104 114S132 118 140 122V136H60Z" fill="#8FD9B0"/><path d="M44 112A66 34 0 0 1 156 112" fill="none" stroke="#DDF1FF" stroke-width="3" opacity=".8"/>',
+ '<circle cx="122" cy="76" r="13" fill="#5C9BF2"/><path d="M112 74C118 68 124 78 134 72" stroke="#8FD9B0" stroke-width="5" fill="none"/><path d="M40 112C70 100 120 118 160 106V136H40Z" fill="#8792AE"/>',
+ '<circle cx="124" cy="74" r="9" fill="#FFF1D6"/><path d="M40 116L66 98L84 110L108 92L160 118V140H40Z" fill="#7A2E22"/>',
+ '<circle cx="120" cy="86" r="15" fill="#fff" opacity=".85"/><ellipse cx="120" cy="86" rx="27" ry="6" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-20 120 86)"/>'];
 function avatar(r){
-  const k=RANKS[r],u='a'+(++uid),[j1,j2]=k.jacket,hood=r>=2,fur=r>=3;
-  const furPts=Array.from({length:23},(_,i)=>{const a=Math.PI*(.86+i/22*1.28);return`<circle cx="${(100+Math.cos(a)*47).toFixed(1)}" cy="${(93+Math.sin(a)*52).toFixed(1)}" r="8.500"/>`}).join('');
-  return`<svg viewBox="0 0 200 200" role="img" aria-label="Your traveller, ${k.name} rank"><defs>
-  <linearGradient id="${u}j" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${j1}"/><stop offset="1" stop-color="${j2}"/></linearGradient>
-  <linearGradient id="${u}l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${k.lens[0]}"/><stop offset="1" stop-color="${k.lens[1]}"/></linearGradient>
-  <clipPath id="${u}c"><rect x="60" y="74" width="80" height="36" rx="18"/></clipPath></defs>
-  ${r===4?`<circle cx="100" cy="92" r="86" fill="${k.accent}" opacity=".16"/><circle cx="100" cy="92" r="70" fill="${k.accent}" opacity=".18"/>`:''}
-  <path d="M14 200C16 166 42 150 74 142H126C158 150 184 166 186 200Z" fill="url(#${u}j)"/>
-  <path d="M14 200C16 166 42 150 74 142L88 200Z" fill="#fff" opacity=".07"/>
-  ${r>=1?`<path d="M52 150C46 166 46 184 48 200H62C60 182 61 162 67 144ZM148 150C154 166 154 184 152 200H138C140 182 139 162 133 144Z" fill="${r===4?'#14265E':k.accent}"/>`:''}
-  <path d="M100 156V200" stroke="${r===4?'#7F90BF':'#ffffff66'}" stroke-width="3"/>
-  ${hood?`<path d="M100 18C54 18 38 58 42 96C44 128 66 152 100 158C134 152 156 128 158 96C162 58 146 18 100 18Z" fill="url(#${u}j)"/>
-   <path d="M100 18C54 18 38 58 42 96C44 128 66 152 100 158C70 142 58 124 57 94C56 62 70 34 100 18Z" fill="#fff" opacity=".1"/>`
-   :`<path d="M66 138C66 126 78 122 100 122S134 126 134 138L128 160H72Z" fill="${j2}"/>`}
-  ${fur?`<g fill="${r===4?'#fff':'#CFC6F2'}">${furPts}</g>`:''}
-  <ellipse cx="100" cy="93" rx="${hood?44:41}" ry="${hood?49:46}" fill="${hood?'#0B1533':'#1C2A55'}"/>
-  <path d="M62 92C62 126 78 141 100 141S138 126 138 92Z" fill="#26356B"/>
-  <path d="M62 108C66 134 80 143 100 143S134 134 138 108C124 116 76 116 62 108Z" fill="${k.accent}"/>
-  <path d="M76 122C84 126 116 126 124 122M82 131C90 134 110 134 118 131" stroke="#00000030" stroke-width="3" fill="none" stroke-linecap="round"/>
-  ${hood?'':`<path d="M57 82C55 48 74 30 100 30S145 48 143 82C120 74 80 74 57 82Z" fill="${r?k.accent:'#E9EDF8'}"/><path d="M55 84C54 76 56 72 60 71C84 64 116 64 140 71C144 72 146 76 145 84C118 76 82 76 55 84Z" fill="${r?'#D97A38':'#C5CEE6'}"/>${r?'':'<circle cx="100" cy="28" r="10" fill="#FFC72C"/>'}`}
-  ${r===1?'<rect x="86" y="50" width="28" height="18" rx="7" fill="#14265E"/><circle cx="100" cy="59" r="6.500" fill="#FFF3C4"/>':''}
-  <rect x="55" y="69" width="90" height="46" rx="23" fill="${r===4?'#14265E':'#0B1533'}"/><rect x="55" y="69" width="90" height="46" rx="23" fill="none" stroke="${r===4?k.accent:'#fff'}" stroke-width="3" opacity="${r===4?1:.85}"/>
-  <g clip-path="url(#${u}c)"><rect x="60" y="74" width="80" height="36" fill="url(#${u}l)"/><circle cx="${84+r*8}" cy="85" r="6" fill="#fff" opacity=".85"/>
-   <path d="M56 112L78 88L90 100L106 82L144 114Z" fill="#14265E" opacity=".72"/><path d="M106 82L99 90L105 92L109 89L114 92Z" fill="#fff" opacity=".9"/>
-   <path d="M66 72L82 72L64 112L48 112Z" fill="#fff" opacity=".3"/></g></svg>`}
+  const k=RANKS[r],[s1,s2]=k.suit,[h1,h2]=k.helmet,u='a'+(++uid),v='M52 88C52 62 72 50 100 50S148 62 148 88C148 118 128 130 100 130S52 118 52 88Z';
+  return`<svg viewBox="0 0 200 200" role="img" aria-label="Your astronaut, ${k.name} rank"><defs>${lin(u+'s',s1,s2,1,1)}${lin(u+'h',h1,h2,1,1)}${lin(u+'l',k.lens[0],k.lens[1],1,1)}<clipPath id="${u}c"><path d="${v}"/></clipPath></defs>
+  ${r===4?`<circle cx="100" cy="90" r="88" fill="${k.accent}" opacity=".15"/><circle cx="100" cy="90" r="78" fill="${k.accent}" opacity=".15"/>`:''}
+  ${r>=2?`<rect x="30" y="128" width="140" height="60" rx="18" fill="${s2}"/><rect x="30" y="128" width="140" height="60" rx="18" fill="#0B1533" opacity=".35"/>`:''}
+  <path d="M12 200C14 164 42 150 76 142H124C158 150 186 164 188 200Z" fill="url(#${u}s)"/><path d="M12 200C14 164 42 150 76 142L90 200Z" fill="#fff" opacity=".08"/>
+  <path d="M46 156L40 200H54L60 151ZM154 156L160 200H146L140 151Z" fill="${k.strap}"/>
+  <rect x="80" y="172" width="40" height="28" rx="5" fill="#14265E"/><circle cx="90" cy="182" r="3.500" fill="#4FCB93"/><circle cx="102" cy="182" r="3.500" fill="#FFC72C"/>${r>=1?'<circle cx="112" cy="182" r="2.500" fill="#FF7A6B"/>':''}<path d="M86 192H114" stroke="#8DB2FF" stroke-width="3"/>
+  <rect x="62" y="140" width="76" height="18" rx="9" fill="${k.ring}"/>
+  ${r>=3?`<path d="M152 42L166 8" stroke="${h2}" stroke-width="4" stroke-linecap="round"/><circle cx="167" cy="6" r="6" fill="${k.accent}"/>`:''}
+  <circle cx="100" cy="88" r="66" fill="url(#${u}h)"/><path d="M100 22A66 66 0 0 0 58 139C44 112 48 58 100 22Z" fill="#fff" opacity=".28"/>
+  ${r>=2?`<path d="M91 22.500H109L106 50H94Z" fill="${k.accent}"/>`:''}
+  <rect x="26" y="72" width="16" height="34" rx="7" fill="${k.ear}"/><rect x="158" y="72" width="16" height="34" rx="7" fill="${k.ear}"/>
+  <path d="${v}" fill="url(#${u}l)"/><g clip-path="url(#${u}c)">${REFLECT[r]}<path d="M64 60C74 54 84 52 92 52L66 104C58 92 56 74 64 60Z" fill="#fff" opacity=".35"/></g><path d="${v}" fill="none" stroke="${k.rim}" stroke-width="4"/></svg>`}
 
 /* ---------- landscapes, one per rank ---------- */
-const SKY=[['#123C4A','#3E8E86','#F3D9A4'],['#24407F','#E08A5B','#FFD79A'],['#1D1F57','#A6476F','#FF9F7A'],['#070D2B','#1E2F7A','#4B63D6'],['#081238','#2B4FA8','#B7D3FF']];
-const HILL=[['#5FA08F','#2E6F63','#174A45'],['#B07A7C','#5C5F92','#2F3F78'],['#7A3F74','#41306D','#231F52'],['#22358A','#17246A','#0E184B'],['#8FB0EC','#4C74C8','#1C3278']];
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const stars=(n,h,seed)=>{const q=rnd(seed);return Array.from({length:n},()=>`<circle cx="${(q()*390).toFixed(0)}" cy="${(q()*h).toFixed(0)}" r="${(q()*1.2+.4).toFixed(1)}" fill="#fff" opacity="${(q()*.6+.3).toFixed(2)}"/>`).join('')};
+const crater=(x,y,w,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.26}" fill="${c}"/><path d="M${x-w} ${y}A${w} ${w*.26} 0 0 0 ${x+w} ${y}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`;
 function scene(r){
-  const u='s'+(++uid),[a,b,c]=SKY[r],[h1,h2,h3]=HILL[r],q=rnd(r*97+13);let x='';
-  const stars=r>=3?Array.from({length:46},()=>`<circle cx="${(q()*390).toFixed(0)}" cy="${(q()*130).toFixed(0)}" r="${(q()*1.2+.4).toFixed(1)}" opacity="${(q()*.6+.35).toFixed(2)}"/>`).join(''):'';
-  const pine=(px,py,s,f)=>`<path d="M${px} ${py-34*s}L${px+9*s} ${py-18*s}H${px+5*s}L${px+13*s} ${py-6*s}H${px+7*s}L${px+16*s} ${py+6*s}H${px-16*s}L${px-7*s} ${py-6*s}H${px-13*s}L${px-5*s} ${py-18*s}H${px-9*s}Z" fill="${f}"/>`;
-  const poplar=(px,py,s,f)=>`<path d="M${px} ${py}V${py-10*s}" stroke="${f}" stroke-width="2.500"/><ellipse cx="${px}" cy="${py-24*s}" rx="${6*s}" ry="${18*s}" fill="${f}"/>`;
-  const far=['M0 172L48 128L82 150L132 96L176 142L226 104L282 152L328 118L390 164V300H0Z','M0 170C60 130 120 168 180 142S300 128 390 158V300H0Z','M0 160L60 136L110 152L170 112L220 148L290 122L390 156V300H0Z','M0 176H390V300H0Z','M0 178L54 112L88 148L150 46L204 128L244 86L304 150L346 106L390 158V300H0Z'][r];
-  if(r===3){let bx=0;while(bx<390){const w=14+q()*20,h=26+q()*70*(1-Math.abs(bx-250)/420);x+=`<rect x="${bx.toFixed(0)}" y="${(178-h).toFixed(0)}" width="${(w+1).toFixed(0)}" height="${h.toFixed(0)}" fill="#14206091"/>`;for(let y=184-h;y<172;y+=9)for(let z=bx+3;z<bx+w-3;z+=6)if(q()>.62)x+=`<rect x="${z.toFixed(0)}" y="${y.toFixed(0)}" width="2.500" height="3.500" fill="#FFD98A" opacity=".85"/>`;bx+=w}}
-  const snow=r===4?'<path d="M150 46L122 93L138 86L150 98L163 84L181 95ZM244 86L226 105L240 102L250 109L262 105ZM54 112L40 129L54 126L66 128Z" fill="#fff"/><path d="M150 46L163 84L181 95Z" fill="#C9DAFB"/>':r===0?'<path d="M132 96L114 115L128 112L138 119L150 115Z" fill="#E9F4EC" opacity=".8"/>':'';
-  // la route : large devant, fine à l'horizon
-  const road=r===0?['M250 300C300 262 222 236 262 212S286 190 280 182L284 182C294 194 292 204 282 216S352 262 330 300Z','#D9B98A']:['M214 300C262 256 246 226 270 204S284 186 281 178H287C292 190 296 200 292 210S352 262 390 300Z',r===4?'#F2F6FF':'#1A2140'];
-  const dash=r===0?'':`<path d="M300 300C304 256 268 232 279 208S288 190 284 179" fill="none" stroke="${r===4?'#4C74C8':'#FFD35C'}" stroke-width="4" stroke-dasharray="16 13"/>`;
-  const lights=r===3?'<path d="M236 300C276 256 256 226 275 204S285 188 282 179" fill="none" stroke="#FF5A5A" stroke-width="3.500" opacity=".9"/><path d="M362 300C326 256 288 226 288 206S289 190 286 179" fill="none" stroke="#FFF3C4" stroke-width="3.500" opacity=".95"/>':'';
-  const sun=[['302','104',24,'#FFE9BD'],['300','124',32,'#FFE3A6'],['290','116',38,'#FFC79A'],['318','54',15,'#EEF2FF'],['316','56',17,'#FFF6D6']][r];
-  const extra=r===0?[[18,232,1.7],[52,214,1.1],[84,222,1.3],[120,206,.9],[204,212,1],[346,214,1.3],[374,236,1.8]].map(p=>pine(...p,'#0F3733')).join('')
-   :r===1?[[196,210,.8],[212,206,.7],[330,214,.9],[350,222,1.1],[374,232,1.4]].map(p=>poplar(...p,'#22315F')).join('')
-   :r===2?[[222,240,44],[318,222,30],[356,250,54]].map(([px,py,h])=>`<path d="M${px} ${py}V${py-h}H${px+(px<280?h/3:-h/3)}" stroke="#14163F" stroke-width="3" fill="none"/><circle cx="${px+(px<280?h/3:-h/3)}" cy="${py-h+3}" r="3.500" fill="#FFE9A8"/>`).join(''):'';
-  const aurora=r===4?'<path d="M0 60C70 10 130 74 210 34S330 30 390 8V40C330 62 280 56 214 74S80 62 0 104Z" fill="#7CF0C4" opacity=".28"/><path d="M0 40C90 6 150 50 230 18S340 20 390 0V18C330 40 290 34 226 50S90 40 0 76Z" fill="#A9B8FF" opacity=".3"/>':'';
-  return`<svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset=".68" stop-color="${c}"/></linearGradient></defs>
-  <rect width="390" height="300" fill="url(#${u})"/><g fill="#fff">${stars}</g>${aurora}<circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]*1.9}" fill="${sun[3]}" opacity=".2"/><circle cx="${sun[0]}" cy="${sun[1]}" r="${sun[2]}" fill="${sun[3]}"/>
-  <path d="${far}" fill="${h1}"/>${snow}${x}<path d="M0 206C70 176 130 198 200 186S330 176 390 192V300H0Z" fill="${h2}"/><path d="M0 238C80 206 170 224 240 206S350 206 390 220V300H0Z" fill="${h3}"/>${extra}
-  <path d="${road[0]}" fill="${road[1]}"/>${dash}${lights}</svg>`}
+  const u='s'+(++uid),sky=[[['0','#0B1C48'],['.5','#3E6FC0'],['.75','#FFC28A']],[['0','#040718'],['1','#10245E']],[['0','#03050F'],['1','#121B3D']],[['0','#4A1E3A'],['.45','#B9553F'],['.7','#FFC08A']],[['0','#050414'],['.6','#1B1048'],['1','#3A1B66']]][r];
+  const glow=(id,x,y,rad,c,o)=>`<defs><radialGradient id="${u+id}"><stop stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${rad}" fill="url(#${u+id})"/>`;
+  const art=[
+  // rampe de lancement
+  ()=>stars(20,80,6)+`<rect y="222" width="390" height="78" fill="#1A2B5C"/><path d="M0 222C80 204 150 226 240 214S350 212 390 222V240H0Z" fill="#24397A"/><path d="M232 236V98H242V236ZM242 116H262M242 146H262M242 176H262M242 206H262" stroke="#0F1C42" stroke-width="5" fill="#0F1C42"/><path d="M286 66C304 88 308 112 308 140V222H264V140C264 112 268 88 286 66Z" fill="#F2F5FC"/><path d="M286 66C304 88 308 112 308 140V222H290V140C292 112 290 88 286 66Z" fill="#C3CFEA"/><path d="M286 66C294 76 300 88 303 100H269C272 88 278 76 286 66Z" fill="#F0705A"/><circle cx="286" cy="126" r="9" fill="#14265E"/><circle cx="286" cy="126" r="5.500" fill="#8FD6FF"/><path d="M264 184L246 226H264ZM308 184L326 226H308Z" fill="#F0705A"/><ellipse cx="286" cy="236" rx="64" ry="7" fill="#0F1C42"/>`,
+  // orbite : la Terre en bas, une station
+  ()=>stars(80,230,11)+glow('e',250,420,300,'#6FB4FF',.75)+`<defs><clipPath id="${u}t"><circle cx="250" cy="420" r="216"/></clipPath></defs><circle cx="250" cy="420" r="216" fill="#3472DB"/><g clip-path="url(#${u}t)"><path d="M60 300C100 250 150 262 176 236S236 226 226 252S180 282 192 312H60Z" fill="#54B98A"/><path d="M262 214C292 206 330 226 352 246S396 300 380 320H300C296 292 250 262 262 214Z" fill="#54B98A"/><path d="M96 262C150 236 196 262 246 244M214 288C262 268 310 286 372 270" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/></g><circle cx="250" cy="420" r="218" fill="none" stroke="#CFE8FF" stroke-width="4" opacity=".8"/>
+   <g transform="rotate(-14 268 104)"><path d="M190 104H346" stroke="#C3CFEA" stroke-width="5"/>${[176,210,304,338].map(x=>`<rect x="${x}" y="74" width="26" height="60" rx="2" fill="#3459BD"/><path d="M${x} 89H${x+26}M${x} 104H${x+26}M${x} 119H${x+26}M${x+13} 74V134" stroke="#8DB2FF" stroke-width="1.500"/>`).join('')}<rect x="242" y="92" width="56" height="25" rx="10" fill="#F2F5FC"/><rect x="242" y="105" width="56" height="12" rx="6" fill="#B9C6E6"/><rect x="262" y="70" width="17" height="70" rx="7" fill="#DCE4F5"/><circle cx="270.500" cy="104" r="4.500" fill="#FFC72C"/></g>`,
+  // Lune : lever de Terre, module
+  ()=>stars(90,190,17)+glow('e',300,78,80,'#6FB4FF',.5)+`<defs><clipPath id="${u}t"><circle cx="300" cy="78" r="34"/></clipPath></defs><circle cx="300" cy="78" r="34" fill="#3F82EA"/><g clip-path="url(#${u}t)"><path d="M270 60C286 48 300 60 296 72S276 84 262 80ZM306 84C322 74 340 86 332 100S306 104 306 84Z" fill="#5CC492"/><path d="M262 92C284 84 300 98 338 66" stroke="#fff" stroke-width="5" fill="none" opacity=".75"/><path d="M300 44A34 34 0 0 1 300 112A46 46 0 0 0 300 44Z" fill="#071030" opacity=".45"/></g>
+   <path d="M0 196C50 176 100 190 150 178S250 186 300 176S360 180 390 188V300H0Z" fill="#6B7796"/><path d="M0 226C70 206 150 224 230 212S340 212 390 222V300H0Z" fill="#A4AEC8"/><path d="M0 262C90 246 180 262 260 252S350 256 390 260V300H0Z" fill="#C6CEE2"/>${crater(214,236,22,'#7F8AA9')}${crater(352,240,17,'#7F8AA9')}${crater(250,274,30,'#98A3C0')}
+   <path d="M282 214L268 238M316 214L330 238M299 214V236" stroke="#D99512" stroke-width="4" stroke-linecap="round"/><path d="M262 239H274M324 239H336" stroke="#8A6414" stroke-width="4" stroke-linecap="round"/><rect x="276" y="192" width="46" height="24" rx="3" fill="#FFC72C"/><path d="M291 192V216M306 192V216" stroke="#D99512" stroke-width="2"/><path d="M280 192L284 170H314L318 192Z" fill="#F2F5FC"/><path d="M299 170H314L318 192H299Z" fill="#C3CFEA"/><circle cx="293" cy="181" r="5" fill="#14265E"/><path d="M308 170V158" stroke="#F2F5FC" stroke-width="2.500"/><circle cx="308" cy="156" r="4" fill="#FF7A6B"/>`,
+  // Mars : base sous dômes
+  ()=>stars(22,70,23)+`<circle cx="318" cy="70" r="19" fill="#FFF1D6"/><circle cx="318" cy="70" r="36" fill="#FFF1D6" opacity=".22"/><circle cx="226" cy="46" r="7" fill="#E9B79A"/><path d="M226 39A7 7 0 0 1 226 53A9 9 0 0 0 226 39Z" fill="#9A5A48"/>
+   <path d="M0 184L46 146L88 162L132 126H168L190 168L240 150L286 118H328L352 158L390 144V300H0Z" fill="#C4654A"/><path d="M132 126H168L190 168L160 156ZM286 118H328L352 158L312 146Z" fill="#8F3E30"/><path d="M0 210C70 190 140 208 210 198S330 194 390 204V300H0Z" fill="#A8452F"/><path d="M0 250C90 230 180 250 260 238S350 242 390 248V300H0Z" fill="#7A2E22"/>
+   <path d="M196 232A36 36 0 0 1 268 232Z" fill="#CFEFFF" opacity=".92"/><path d="M232 196V232M208 208C222 214 242 214 256 208" stroke="#7FB4D8" stroke-width="2.500" fill="none"/><path d="M212 232V222M222 232V216M242 232V218M252 232V224" stroke="#2FA873" stroke-width="5" stroke-linecap="round"/><path d="M286 236A27 27 0 0 1 340 236Z" fill="#F2F5FC"/><path d="M313 209A27 27 0 0 1 340 236H313Z" fill="#CBD5EC"/><path d="M305 236V224A8 8 0 0 1 321 224V236Z" fill="#14265E"/><rect x="264" y="226" width="26" height="9" fill="#DCE4F5"/><rect x="192" y="231" width="152" height="6" rx="3" fill="#E3E9F6"/>
+   <path d="M330 270H366L372 258H336Z" fill="#F2F5FC"/><path d="M344 258V240L356 238" stroke="#F2F5FC" stroke-width="3" fill="none"/><rect x="351" y="233" width="12" height="8" rx="2" fill="#14265E"/>${[334,350,366].map(x=>`<circle cx="${x}" cy="274" r="7" fill="#2A1220"/><circle cx="${x}" cy="274" r="2.500" fill="#C3CFEA"/>`).join('')}`,
+  // espace lointain
+  ()=>{const f='M172 118A104 24 0 0 1 380 118',b='M172 118A104 24 0 0 0 380 118',ring=p=>`<g transform="rotate(-20 276 118)" fill="none"><path d="${p}" stroke="#FFE9C4" stroke-width="11" opacity=".9"/><path d="${p}" stroke="#C77BD8" stroke-width="3"/></g>`;
+   return glow('a',110,70,170,'#3D5BFF',.35)+glow('b',330,230,150,'#FF5CA8',.3)+stars(110,300,7)+ring(f)+`<defs>${lin(u+'p','#FFE3A0','#8A2F6B',1,1)}<clipPath id="${u}t"><circle cx="276" cy="118" r="66"/></clipPath></defs><circle cx="276" cy="118" r="66" fill="url(#${u}p)"/><g clip-path="url(#${u}t)" opacity=".35"><path d="M200 92C240 104 300 84 350 96V108C300 96 240 116 200 104ZM200 134C250 148 300 126 350 138V146C300 136 250 158 200 144Z" fill="#fff"/></g>`+ring(b)+'<circle cx="352" cy="228" r="20" fill="#7FA8FF"/><path d="M352 208A20 20 0 0 1 352 248A26 26 0 0 0 352 208Z" fill="#3B55B8"/><circle cx="66" cy="74" r="11" fill="#7CF0C4"/><path d="M66 63A11 11 0 0 1 66 85A15 15 0 0 0 66 63Z" fill="#2B8F74"/><path d="M0 286C70 262 170 266 240 278S350 282 390 272V300H0Z" fill="#120A33"/>'}][r]();
+  return`<svg viewBox="0 0 390 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1">${sky.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect width="390" height="300" fill="url(#${u})"/>${art}</svg>`}
 
-/* ---------- monthly pass: p = progress 0..1 ---------- */
-function climb(i,p){
-  const u='c'+(++uid),[,alt]=PASSES[i],top=150-(alt/2764)*98-14; // plus le col est haut, plus la montagne l'est
-  const pts=[[0,168],[60,168-(168-top)*.16],[104,168-(168-top)*.3],[146,168-(168-top)*.44],[196,168-(168-top)*.68],[232,168-(168-top)*.8],[272,top]];
-  let len=0;const seg=pts.slice(1).map((q,k)=>{const l=Math.hypot(q[0]-pts[k][0],q[1]-pts[k][1]);len+=l;return l});
-  let left=len*Math.min(1,p),done=[pts[0]];for(let k=0;k<seg.length;k++){const A=pts[k],B=pts[k+1];if(left>=seg[k]){done.push(B);left-=seg[k]}else{done.push([A[0]+(B[0]-A[0])*left/seg[k],A[1]+(B[1]-A[1])*left/seg[k]]);break}}
-  const L=a=>a.map((q,k)=>(k?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(''),me=done.at(-1);
-  return`<svg viewBox="0 0 340 190" role="img" aria-label="${Math.round(p*100)}% of the climb"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5C8AF0"/><stop offset="1" stop-color="#223A8C"/></linearGradient></defs>
-  <path d="M120 190L300 ${top+34}L340 ${top+58}V190Z" fill="#2F4FA8" opacity=".5"/><path d="${L(pts)}L306 ${top+42}L340 ${top+62}V190H0Z" fill="url(#${u})"/>
-  ${alt>1000?`<path d="M272 ${top}L252 ${top+(168-top)*.1}L262 ${top+22}L274 ${top+15}L284 ${top+25}L291 ${top+23}Z" fill="#fff"/>`:''}
-  <path d="${L(pts)}" fill="none" stroke="#0B1533" stroke-opacity=".45" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="${L(done)}" fill="none" stroke="#FFC72C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M272 ${top}V${top-26}" stroke="#fff" stroke-width="2.500"/><path d="M272 ${top-26}L292 ${top-20}L272 ${top-13}Z" fill="${p>=1?'#4FCB93':'#fff'}"/>
-  <circle cx="${me[0]}" cy="${me[1]}" r="9" fill="#fff"/><circle cx="${me[0]}" cy="${me[1]}" r="5" fill="#14265E"/></svg>`}
-window.PDR_GAME={RANKS,rankOf,missionFor,PASSES,ICON,avatar,scene,climb};
+/* ---------- destinations: one flight a month, further and further ---------- */
+function planet(i,x,y,R){
+  const u='p'+(++uid),[,a,b,kind]=PASSES[i],clip=`<clipPath id="${u}c"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath>`,P=(dx,dy)=>(x+dx*R).toFixed(1)+' '+(y+dy*R).toFixed(1);
+  if(kind==='galaxy')return`<g transform="rotate(-24 ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${R*1.35}" ry="${R*.52}" fill="${b}" opacity=".45"/><ellipse cx="${x}" cy="${y}" rx="${R}" ry="${R*.36}" fill="${a}" opacity=".55"/><path d="M${P(-1.2,.1)}C${P(-.6,-.55)} ${P(.4,-.45)} ${P(.5,0)}M${P(1.2,-.1)}C${P(.6,.55)} ${P(-.4,.45)} ${P(-.5,0)}" fill="none" stroke="#fff" stroke-width="${R*.09}" stroke-linecap="round" opacity=".7"/><ellipse cx="${x}" cy="${y}" rx="${R*.34}" ry="${R*.22}" fill="#FFF6D6"/></g>`;
+  if(kind==='star')return`<circle cx="${x}" cy="${y}" r="${R*1.3}" fill="${a}" opacity=".2"/><circle cx="${x}" cy="${y}" r="${R}" fill="${a}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${R*.7}" fill="${a}"/><circle cx="${x}" cy="${y}" r="${R*.42}" fill="#FFF1D6"/>`;
+  const ringed=kind==='rings',ring=s=>`<path d="M${x-R*1.6} ${y}A${R*1.6} ${R*.4} 0 0 ${s} ${x+R*1.6} ${y}" transform="rotate(-18 ${x} ${y})" fill="none" stroke="#FFE9C4" stroke-width="${R*.17}"/>`,q=ringed?R*.86:R;
+  const deco={craters:[[-.35,-.3,.2],[.25,.1,.26],[-.2,.45,.16],[.45,-.45,.13]].map(([dx,dy,s])=>`<circle cx="${x+dx*R}" cy="${y+dy*R}" r="${s*R}" fill="${b}" opacity=".65"/>`).join(''),
+   bands:`<path d="M${P(-1,-.35)}C${P(-.3,-.2)} ${P(.3,-.5)} ${P(1,-.35)}M${P(-1,.02)}C${P(-.3,.16)} ${P(.3,-.12)} ${P(1,.04)}M${P(-1,.42)}C${P(-.3,.55)} ${P(.3,.3)} ${P(1,.42)}" stroke="#fff" stroke-opacity=".4" stroke-width="${R*.15}" fill="none"/><ellipse cx="${x+R*.35}" cy="${y+R*.22}" rx="${R*.2}" ry="${R*.12}" fill="${b}"/>`,
+   mars:`<path d="M${P(-.8,-.1)}C${P(-.3,-.45)} ${P(.1,.05)} ${P(.7,-.25)}L${P(.5,.2)}C${P(0,.3)} ${P(-.4,.05)} ${P(-.8,-.1)}Z" fill="${b}" opacity=".6"/><ellipse cx="${x}" cy="${y-R*.95}" rx="${R*.45}" ry="${R*.2}" fill="#fff"/>`,
+   heart:`<path d="M${P(.1,.62)}C${P(-.55,.15)} ${P(-.3,-.3)} ${P(.1,-.02)}C${P(.5,-.3)} ${P(.75,.15)} ${P(.1,.62)}Z" fill="#FFF3E0"/>`}[ringed?'bands':kind]||'';
+  return(ringed?ring(1):'')+`<defs>${lin(u,a,b,1,1)}${clip}</defs><circle cx="${x}" cy="${y}" r="${q}" fill="url(#${u})"/><g clip-path="url(#${u}c)" ${ringed?'opacity=".7"':''}>${ringed?'':deco}</g>`+(ringed?ring(0):'')}
+function flight(i,p){
+  p=Math.min(1,p);const u='f'+(++uid),A=[34,158],B=[112,22],C=[236,92],m=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],q1=m(A,B,p),q2=m(B,C,p),me=m(q1,q2,p),ang=Math.atan2(q2[1]-q1[1],q2[0]-q1[0])*180/Math.PI,s=a=>a.map(v=>v.toFixed(1)).join(' ');
+  return`<svg viewBox="0 0 340 190" role="img" aria-label="${Math.round(p*100)}% of the way">${stars(56,190,31+i).replace(/cx="(\d+)"/g,(_,x)=>'cx="'+Math.round(x*.87)+'"')}
+  <defs><clipPath id="${u}"><circle cx="14" cy="182" r="42"/></clipPath></defs><circle cx="14" cy="182" r="48" fill="#6FB4FF" opacity=".25"/><circle cx="14" cy="182" r="42" fill="#3F82EA"/><g clip-path="url(#${u})"><path d="M-10 160C10 144 26 156 20 170S-6 184 -20 180ZM30 172C44 164 60 176 52 192H30Z" fill="#5CC492"/><path d="M-10 176C14 166 26 180 56 158" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/></g>
+  ${planet(i,274,96,i===0?36:40)}
+  <path d="M${s(A)}Q${s(B)} ${s(C)}" fill="none" stroke="#8DB2FF" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>${p>0?`<path d="M${s(A)}Q${s(q1)} ${s(me)}" fill="none" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/>`:''}
+  <g transform="translate(${s(me)}) rotate(${(ang+90).toFixed(1)})"><path d="M-5 14L0 28L5 14Z" fill="#FF9F5A"/><path d="M-7 6L-14 18H-6ZM7 6L14 18H6Z" fill="#F0705A"/><path d="M0 -20C8 -11 9 0 7 15H-7C-9 0 -8 -11 0 -20Z" fill="#fff"/><path d="M0 -20C4 -15 6.500 -11 7.500 -6H-7.500C-6.500 -11 -4 -15 0 -20Z" fill="#F0705A"/><circle cy="2" r="3.500" fill="#14265E"/></g></svg>`}
+const badge=i=>`<svg viewBox="0 0 64 44" aria-hidden="true">${planet(i,32,22,15)}</svg>`;
+window.PDR_GAME={RANKS,rankOf,missionFor,PASSES,ICON,avatar,scene,flight,badge};
 })();
