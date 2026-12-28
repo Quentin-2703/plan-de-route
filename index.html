@@ -263,10 +263,67 @@ h1,h2{line-height:1.1;margin:0;font-weight:900}
 details.addcardio{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
 details.addcardio summary{font-weight:700;cursor:pointer}
 .progsel{width:100%;border:0;border-radius:12px;background:var(--card2);padding:12px;font-weight:700;margin-bottom:12px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.exart img+img{display:none}}
+/* ---- mouvement ---- */
+@keyframes roll{to{transform:translateX(var(--w))}}
+.roll{animation:roll var(--s) linear infinite}
+@keyframes tw{50%{opacity:.1}}.tw,.blink{animation:tw 3.4s ease-in-out infinite}.blink{animation-duration:1.4s}
+@keyframes drift{50%{transform:translate(-6px,7px) rotate(1.500deg)}}.drift{animation:drift 9s ease-in-out infinite}
+@keyframes rove{50%{transform:translateX(-22px)}}.rove{animation:rove 12s ease-in-out infinite}
+@keyframes puff{0%{transform:scale(.4);opacity:.55}100%{transform:translateY(-16px) scale(1.800);opacity:0}}.puff{transform-box:fill-box;transform-origin:center;animation:puff 3s ease-out infinite}
+@keyframes flame{50%{transform:scaleY(.6)}}.flame{transform-box:fill-box;transform-origin:top;animation:flame .18s linear infinite}
+.rocket .flame{opacity:0}
+@keyframes whirl{to{transform:rotate(360deg)}}.whirl{transform-box:fill-box;transform-origin:center;animation:whirl 26s linear infinite}
+@keyframes pulse{50%{transform:scale(1.120)}}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}
+.badges div:not(.won) *{animation:none}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-1deg)}}.hero .me svg{animation:bob 5s ease-in-out infinite;transform-origin:50% 90%}
+.hero .me,.hero .rocket,.pass .dest,.strip{cursor:pointer}
+@keyframes ship{0%,100%{transform:translateY(-6px)}50%{transform:translateY(7px)}}.ship{animation:ship 3.6s ease-in-out infinite}
+.strip{display:block;width:100%;height:84px;border:0;padding:0;border-radius:20px;overflow:hidden;background:#0E1B47;position:relative;margin-bottom:16px;color:#fff;text-align:right}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.strip span{position:absolute;right:16px;top:50%;transform:translateY(-50%);max-width:62%;font-weight:900;font-size:19px;line-height:1.15;text-shadow:0 0 10px #0E1B47,0 0 10px #0E1B47,0 0 4px #0E1B47}
+@keyframes streak{0%,90%{transform:translate(0,0) rotate(155deg);opacity:0}91%{opacity:1}96%,100%{transform:translate(-300px,140px) rotate(155deg);opacity:0}}
+.mission:not(.done)::after{content:"";position:absolute;right:-20px;top:8px;width:80px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#fff0);animation:streak 13s 3s linear infinite;opacity:0;pointer-events:none}
+/* toucher */
+button{transition:transform .12s}button:not(:disabled):active{transform:scale(.95)}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+.enter>*{animation:enter .42s cubic-bezier(.2,.8,.3,1) both}.enter>:nth-child(2){animation-delay:.04s}.enter>:nth-child(3){animation-delay:.08s}.enter>:nth-child(4){animation-delay:.12s}.enter>:nth-child(5){animation-delay:.16s}.enter>:nth-child(6){animation-delay:.2s}.enter>:nth-child(n+7){animation-delay:.24s}
+@keyframes grow{from{width:0}}.enter .stat i,.enter .sign u i{animation:grow .9s .25s cubic-bezier(.2,.8,.3,1) both}
+@keyframes draw{from{stroke-dashoffset:1}}.enter .trail{stroke-dasharray:1;animation:draw 1.200s .3s ease-out both}
+@keyframes hop{40%{transform:translateY(-5px) scale(1.120)}}.tabs button.on svg{animation:hop .4s ease-out}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.040)}}.pop2{animation:pop .35s ease-out}
+@keyframes tick{0%{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.250)}}.pop2 .ck{animation:tick .4s ease-out}
+@keyframes out{to{transform:translateX(-120%) rotate(-12deg);opacity:0}}@keyframes in{from{transform:translateX(120%) rotate(12deg);opacity:0}60%{transform:translateX(-4%) rotate(-1deg);opacity:1}}
+.mission.going .p{animation:out .24s ease-in both}.mission.going .t,.mission.going .h{opacity:0;transition:opacity .15s}
+.mission.arrive .p{animation:in .5s cubic-bezier(.2,.8,.3,1) both}.mission.arrive .t,.mission.arrive .h{animation:enter .35s .15s both}
+.mission .sw{display:flex;align-items:center;gap:8px}.mission .sw svg{width:20px;height:20px}
+@keyframes turn{to{transform:rotate(360deg)}}.mission.arrive .sw svg,.mission.going .sw svg{animation:turn .5s ease-in-out}
+.fly{position:fixed;z-index:45;font-weight:900;color:#14265E;background:#FFC72C;border-radius:12px;padding:5px 11px;pointer-events:none;left:0;top:0}
+.bit{position:fixed;z-index:44;width:9px;height:9px;left:0;top:0;pointer-events:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes glowbar{40%{box-shadow:0 0 0 5px #FFC72C88}}.xpbar.hit{animation:glowbar .6s}
+/* accueil */
+#splash{position:fixed;inset:0;z-index:60;background:#14265E;color:#fff;overflow:hidden;display:grid;place-items:center;text-align:center;animation:gone .4s 5s forwards;cursor:pointer}
+@keyframes gone{to{opacity:0;visibility:hidden}}#splash.off{animation:gone .45s forwards}
+#splash .sky{position:absolute;inset:-100% 0 0;background-image:radial-gradient(circle at 12% 22%,#fff 0 1.500px,#0000 2px),radial-gradient(circle at 31% 68%,#fffa 0 1px,#0000 1.600px),radial-gradient(circle at 47% 14%,#fff 0 1.500px,#0000 2px),radial-gradient(circle at 63% 47%,#fffa 0 1px,#0000 1.600px),radial-gradient(circle at 78% 18%,#fff 0 1.500px,#0000 2px),radial-gradient(circle at 91% 74%,#fffb 0 1px,#0000 1.600px),radial-gradient(circle at 57% 89%,#fff 0 1.500px,#0000 2px);background-size:240px 240px;animation:fall 1.700s cubic-bezier(.5,0,.7,.4) both}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(45%)}}
+#splash .lifter{position:absolute;z-index:2;left:50%;bottom:0;width:92px;margin-left:-46px;animation:lift 1.900s cubic-bezier(.55,0,.75,.35) both}
+@keyframes lift{0%{transform:translateY(30%)}18%{transform:translateY(-8vh)}100%{transform:translateY(-125vh)}}
+#splash h2{position:relative;font-size:34px;padding:0 24px;text-wrap:balance;animation:enter .5s .25s both}
+#splash p{position:relative;margin:8px 0 0;color:#C5D1F3;font-size:17px;animation:enter .5s .45s both}
+@media (prefers-reduced-motion:reduce){#splash,.bit,.fly{display:none!important}*{animation:none!important;transition:none!important}.exart img+img{display:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sky"></div><svg class="lifter" viewBox="-30 -64 60 170"><path class="flame" d="M-13 42L0 104L13 42Z" fill="#FFC72C"/><path class="flame" d="M-7 42L0 80L7 42Z" fill="#fff"/><path d="M-19 14L-30 48H-17ZM19 14L30 48H17Z" fill="#F0705A"/><path d="M0 -62C18 -40 22 -16 19 44H-19C-22 -16 -18 -40 0 -62Z" fill="#fff"/><path d="M0 -62C18 -40 22 -16 19 44H4C7 -10 6 -40 0 -62Z" fill="#C3CFEA"/><path d="M0 -62C9 -51 14.500 -40 17.500 -28H-17.500C-14.500 -40 -9 -51 0 -62Z" fill="#F0705A"/><circle cy="-6" r="8.500" fill="#14265E"/><circle cy="-6" r="5" fill="#8FD6FF"/></svg><div><h2 id="hi"></h2><p id="hi2"></p></div></div>
+<script>
+// accueil : affiché avant tout le reste, un message selon l'heure et le jour
+function greeting(){
+  const d=window.PDR_TODAY?new Date(window.PDR_TODAY+'T09:00'):new Date(),h=d.getHours(),md=(d.getMonth()+1)+'-'+d.getDate();let n='';try{n=window.PDR_DEMO?'':JSON.parse(localStorage.getItem('pdr_name'))||''}catch(e){}
+  const hi=md==='1-1'?'Happy new year':h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const pick=a=>a[(d.getDate()+h)%a.length];
+  const sub=md==='1-1'?'Lift-off. All systems go.':h<5?'Even astronauts sleep.':d.getDay()===1?'New week, fresh fuel.':d.getDay()===0?'Time to look back at the week.':pick(['Ready for lift-off?','Engines are warm.','One more day further.','Mission control is listening.','The stars are out for you.']);
+  return[hi+(n?', '+n:'')+(h<5&&md!=='1-1'?'?':''),sub]}
+(()=>{const[a,b]=greeting();document.getElementById('hi').textContent=a;document.getElementById('hi2').textContent=b;window.__t0=performance.now()})();
+</script>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast" role="status"></div>
 <div class="over hidden" id="over" role="dialog" aria-modal="true" aria-label="New rank"></div>
@@ -290,6 +347,7 @@ details.addcardio summary{font-weight:700;cursor:pointer}
   </div>
 
   <section id="tToday">
+    <button class="strip" id="strip" aria-label="Boost the rocket"><span id="stripTxt"></span></button>
     <div class="dayhead"><button id="prev" aria-label="Previous day">‹</button><h1 class="dname" id="dname"></h1><button id="next" aria-label="Next day">›</button></div>
     <div class="road" id="road"></div>
     <button class="shootsw" id="shoot"><span class="sw"></span><span><b>Shoot day</b><small id="shootTxt"></small></span></button>
@@ -460,13 +518,13 @@ function renderRoad(){
 function renderHabs(){
   const d=get(cur),w=weekStats(monday(cur)),box=$('habs');box.innerHTML='';
   $('habSub').textContent=w.met+' of '+w.habits.length+' reached';
-  w.habits.forEach(h=>{
+  w.habits.forEach((h,hi)=>{
     const on=d.habits[h.key]===true,st=weekStreak(h.key),b=document.createElement('button');
     b.className='hab'+(on?' on':'');b.setAttribute('aria-pressed',on);
     b.innerHTML='<span class="ck">'+CHECK+'</span><span><b></b><small></small></span><span class="dots" aria-hidden="true">'+Array.from({length:Math.max(h.goal,h.n)},(_,i)=>'<i class="'+(i<h.n?'on':'')+'"></i>').join('')+'</span>';
     b.querySelector('b').textContent=h.label;
     b.querySelector('small').textContent=(h.goal===0?'Shoot week, nothing to hit':h.met?'Goal reached, '+h.n+' of '+h.goal:h.n+' of '+h.goal+(st>1?'':' this week'))+(st>1?', '+st+' weeks in a row':'');
-    b.onclick=()=>{const x=structuredClone(get(cur));x.habits[h.key]=!on;if(!on)buzz();commit(x)};
+    b.onclick=()=>{const x=structuredClone(get(cur));x.habits[h.key]=!on;const at=b.querySelector('.ck').getBoundingClientRect();if(!on)buzz();commit(x);if(!on){box.querySelectorAll('.hab')[hi]?.classList.add('pop2');gain(at,XP_ITEM)}};
     box.appendChild(b);
     if(h.key==='sport'&&on){const l=document.createElement('button');l.className='lnk';l.textContent='Log the workout details';l.onclick=()=>show('tSport');box.appendChild(l)}
   });
@@ -477,7 +535,7 @@ function renderFact(){
   el.querySelector('b').textContent=f.c;el.querySelector('h3').textContent=f.t;el.querySelector('p').textContent=f.x;
   if(/^https:\/\//.test(f.u||'')){const a=document.createElement('a');a.href=f.u;a.target='_blank';a.rel='noopener';a.textContent='Read more';el.querySelector('.f').prepend(a)}
   const b=el.querySelector('button');b.textContent=got?'Learned':'Got it, +'+XP_FACT+' XP';b.className=got?'on':'';b.setAttribute('aria-pressed',!!got);
-  b.onclick=()=>{const x=structuredClone(get(cur));if(got)delete x.habits._fact;else{x.habits._fact={c:f.c,t:f.t,x:f.x,...(f.u?{u:f.u}:{})};buzz()}commit(x)};
+  b.onclick=()=>{const at=b.getBoundingClientRect(),x=structuredClone(get(cur));if(got)delete x.habits._fact;else{x.habits._fact={c:f.c,t:f.t,x:f.x,...(f.u?{u:f.u}:{})};buzz()}commit(x);if(!got)gain(at,XP_FACT)};
 }
 let knowAll=false;
 function renderKnow(){
@@ -491,13 +549,41 @@ function renderKnow(){
 function renderMission(){
   const d=get(cur),mi=d.habits._mission||{},done=!!mi.done,m=GAME.missionFor(cur,mi.swap||0,levelNow(),isShoot(d)),n=done?mi.n:m.n,name=done?mi.name:m.name,art=done?mi.art:m.art,el=$('mission');
   el.className='mission'+(done?' done':'');
-  el.innerHTML='<div class="m"><div><div class="k"></div><div class="n">'+n+'</div><div class="t"></div><div class="h"></div></div><div class="p">'+(GAME.ICON[art]||SP.pic(art))+'</div></div><div class="b"><button class="go"></button><button class="sw">Swap</button></div>';
+  el.innerHTML='<div class="m"><div><div class="k"></div><div class="n">'+n+'</div><div class="t"></div><div class="h"></div></div><div class="p">'+(GAME.ICON[art]||SP.pic(art))+'</div></div><div class="b"><button class="go"></button><button class="sw">'+SWAP+'Swap</button></div>';
   el.querySelector('.k').textContent=done?'Mission done':isShoot(d)?'Shoot day mission':cur===today()?"Today's mission":'Mission of the day';
   el.querySelector('.t').textContent=name;el.querySelector('.h').textContent=done?'+'+XP_MISSION+' XP for '+STATS[mi.stat][0]:m.tip;
   const go=el.querySelector('.go'),sw=el.querySelector('.sw');go.textContent=done?'Undo':'Done, +'+XP_MISSION+' XP';sw.classList.toggle('hidden',done);
-  go.onclick=()=>{const x=structuredClone(get(cur));if(done)x.habits._mission={swap:mi.swap||0};else{x.habits._mission={swap:mi.swap||0,done:true,id:m.id,n:m.n,name:m.name,stat:m.stat,art:m.art};buzz()}commit(x)};
-  sw.onclick=()=>{const x=structuredClone(get(cur));x.habits._mission={swap:(mi.swap||0)+1};commit.silent=true;commit(x);commit.silent=false};
+  go.onclick=()=>{const at=go.getBoundingClientRect(),x=structuredClone(get(cur));if(done)x.habits._mission={swap:mi.swap||0};else{x.habits._mission={swap:mi.swap||0,done:true,id:m.id,n:m.n,name:m.name,stat:m.stat,art:m.art};buzz()}commit(x);if(!done){gain(at,XP_MISSION);el.classList.add('pop2');setTimeout(()=>el.classList.remove('pop2'),400)}};
+  sw.onclick=()=>{
+    if(el.classList.contains('going'))return;const day=cur;el.classList.add('going');buzz();
+    setTimeout(()=>{const x=structuredClone(get(day));if(missionDone(x))return;x.habits._mission={swap:(mi.swap||0)+1};commit.silent=true;commit(x);commit.silent=false;
+      if(cur===day&&tab==='tToday'){el.classList.add('arrive');const b=el.querySelector('.n');roulette(b,+b.textContent);setTimeout(()=>el.classList.remove('arrive'),700)}},still?0:230)};
 }
+/* ---------- animations ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(x,y,n=14){if(still)return;for(let i=0;i<n;i++){const e=document.createElement('i'),a=Math.random()*6.28,d=40+Math.random()*70;e.className='bit';e.style.background=['#FFC72C','#8DB2FF','#4FCB93','#F0705A'][i%4];document.body.append(e);
+  e.animate([{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d}px) rotate(200deg) scale(.2)`,opacity:0}],{duration:600+Math.random()*300,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>e.remove()}}
+/* les XP s'envolent du bouton vers la barre */
+function gain(from,xp){
+  const c=[from.left+from.width/2,from.top+from.height/2];burst(...c);if(still)return;
+  const t=$('xpBar').parentNode.getBoundingClientRect(),e=document.createElement('b');e.className='fly';e.textContent='+'+xp+' XP';document.body.append(e);
+  const end=t.top>-20?[t.left+t.width/2-30,t.top-12]:[c[0]-30,-50];
+  e.animate([{transform:`translate(${c[0]-30}px,${c[1]-16}px) scale(.6)`,opacity:0},{transform:`translate(${c[0]-30}px,${c[1]-60}px) scale(1.150)`,opacity:1,offset:.3},{transform:`translate(${end[0]}px,${end[1]}px) scale(.7)`,opacity:.2}],{duration:950,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{e.remove();const b=$('xpBar').parentNode;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),650)}}
+function roulette(el,n){if(still)return;const t0=performance.now();(function f(t){const k=(t-t0)/480;if(!el.isConnected)return;if(k>=1){el.textContent=n;return}el.textContent=Math.max(1,Math.round(n*(.3+Math.random()*1.400)));setTimeout(()=>requestAnimationFrame(f),45)})(t0)}
+const speed=(el,k,ms)=>{const a=el.getAnimations({subtree:true});a.forEach(x=>x.playbackRate=k);setTimeout(()=>a.forEach(x=>x.playbackRate=1),ms)};
+/* petits secrets : l'astronaute, la fusée, la planète et le bandeau réagissent */
+const QUIPS=['Houston, all good up here.','Zero gravity, zero excuses.','Did you drink some water?','I can see your house from here.','That tickles.','One small tap for a man.'];let quip=0,taps=[];
+document.addEventListener('click',e=>{
+  const q=s=>e.target.closest(s);let x;
+  if(x=q('.hero .me')){const now=Date.now();taps=taps.filter(t=>now-t<2500).concat(now);const all=taps.length>=5;if(all)taps=[];
+    if(!still)x.animate([{transform:'none'},{transform:'translateY(-70px) rotate(180deg)'},{transform:`rotate(${all?1080:360}deg)`}],{duration:all?1800:900,easing:'cubic-bezier(.3,0,.3,1)'});
+    toast(all?'Dizzy astronaut unlocked':QUIPS[quip++%QUIPS.length]);if(all)confetti()}
+  else if(x=q('.hero .rocket')){if(still||x.dataset.f)return;x.dataset.f=1;x.querySelector('.flame').style.opacity=1;toast('3, 2, 1, lift-off');
+    x.animate([{transform:'none'},{transform:'translateY(-14px)',offset:.15},{transform:'translateY(-340px)',offset:.55},{transform:'translateY(-340px)',offset:.7},{transform:'none'}],{duration:4200,easing:'ease-in-out'}).onfinish=()=>{delete x.dataset.f;x.querySelector('.flame').style.opacity=''}}
+  else if(x=q('.pass .dest')){speed(x,14,1400);burst(e.clientX,e.clientY,10)}
+  else if(x=q('#strip')){speed(x,6,1600);if(!still)x.querySelector('.ship').animate([{translate:'0'},{translate:'90px'},{translate:'0'}],{duration:1700,easing:'ease-in-out'})}
+});
+const SWAP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4.500L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.500L4 15M4 20v-5h5"/></svg>';
 const heroHTML=r=>GAME.scene(r)+'<div class="me">'+GAME.avatar(r)+'</div>';
 function renderJourney(){
   const l=levelNow(),rk=rankOf(l),T=today(),nx=RANKS[rk+1],s0=seasonStart();
@@ -539,6 +625,7 @@ function renderToday(){
   const wd=parse(T).getDay(),bw=wd===0?monday(T):wd===1?addDays(T,-7):null,w=bw&&weekStats(bw);
   $('ready').classList.toggle('hidden',!(w&&w.any&&cur===T));
   if(w){$('readyTxt').textContent=w.met+' of '+w.habits.length+' goals reached';$('ready').onclick=()=>{bWeek=bw;show('tBilan')}}
+  $('stripTxt').textContent=greeting()[0];if(!$('strip').querySelector('svg'))$('strip').insertAdjacentHTML('afterbegin',GAME.strip());
   renderFact();
   renderMission();
   renderHabs();
@@ -813,8 +900,12 @@ function show(t){
   tab=t;['tToday','tJourney','tSport','tBilan','tSet'].forEach(id=>$(id).classList.toggle('hidden',id!==t));
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   spPick=null;if(t==='tSet'){draft=structuredClone(habits);renderSettings()}
-  renderAll();scrollTo(0,0);
+  renderAll();scrollTo(0,0);enter(t);
 }
+function enter(t){const e=$(t);e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter');clearTimeout(enter.t);enter.t=setTimeout(()=>e.classList.remove('enter'),1800)}
+/* l'accueil dure le temps du décollage, ou s'arrête si on le touche */
+function endSplash(now){const s=$('splash');if(!s||s.classList.contains('off'))return;const go=()=>{s.classList.add('off');if(!$('vApp').classList.contains('hidden'))enter(tab);setTimeout(()=>s.remove(),500)};now?go():setTimeout(go,Math.max(0,1700-(performance.now()-window.__t0)))}
+$('splash').onclick=()=>endSplash(true);
 function go(id){if(id>today())return;cur=id;spPick=null;renderAll()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.t===tab&&tab==='tToday')cur=today();if(b.dataset.t==='tBilan')bWeek=monday(today());show(b.dataset.t)});
 $('ava').onclick=()=>show('tJourney');
@@ -837,13 +928,13 @@ $('saveHab').onclick=async()=>{
 };
 $('logout').onclick=async()=>{
   await flush();if(Object.keys(pending).length){toast('Some data is not synced yet. Try again with a connection.');return}
-  await sb.auth.signOut();['pdr_days','pdr_pending','pdr_habits','pdr_game','pdr_game_dirty','pdr_facts'].forEach(k=>localStorage.removeItem(k));location.reload()};
+  await sb.auth.signOut();['pdr_days','pdr_pending','pdr_habits','pdr_game','pdr_game_dirty','pdr_facts','pdr_name'].forEach(k=>localStorage.removeItem(k));location.reload()};
 addEventListener('online',flush);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const T=today();if(T!==lastToday){if(cur===lastToday)cur=T;lastToday=T;bWeek=monday(T);calMonth=T.slice(0,7);renderAll()}pull()}});
 
 /* ---------- connexion ---------- */
-function showApp(){$('vLogin').classList.add('hidden');$('vApp').classList.remove('hidden');$('tabs').classList.remove('hidden');renderAll();pull()}
-function showLogin(){$('vApp').classList.add('hidden');$('tabs').classList.add('hidden');$('vLogin').classList.remove('hidden')}
+function showApp(){$('vLogin').classList.add('hidden');$('vApp').classList.remove('hidden');$('tabs').classList.remove('hidden');if(user&&user.email){const n=user.email.split(/[@.+\d_-]/)[0];LS.set('pdr_name',n.length>2?n[0].toUpperCase()+n.slice(1):'')}renderAll();endSplash();pull()}
+function showLogin(){$('vApp').classList.add('hidden');$('tabs').classList.add('hidden');$('vLogin').classList.remove('hidden');endSplash()}
 async function auth(kind){
   const email=$('email').value.trim(),password=$('pass').value;$('loginErr').textContent='';
   if(!email||password.length<6){$('loginErr').textContent='Enter your email and a password of at least 6 characters.';return}
