@@ -97,6 +97,22 @@ h1,h2{line-height:1.1;margin:0;font-weight:900}
 .ready{display:block;width:100%;text-align:left;border:0;border-radius:18px;background:#3459BD;color:#fff;padding:16px;margin-top:18px;font-weight:900;font-size:18px;line-height:1.2}
 .ready small{display:block;font-weight:400;font-size:14px;margin-top:4px}
 
+/* learn something */
+.fact{background:var(--card);border-radius:20px;padding:16px 16px 14px;margin-top:16px}
+.fact .c{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.fact .c b{color:var(--blue)}
+.fact h3{margin:8px 0 6px;font-size:21px;font-weight:900;line-height:1.15;text-wrap:balance}
+.fact p{margin:0;font-size:16px;line-height:1.45}
+.fact .f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.fact a{color:var(--blue);font-size:14px;font-weight:700;padding:12px 0}
+.fact button{border:0;border-radius:12px;min-height:46px;padding:0 16px;font-weight:900;background:#3459BD;color:#fff;margin-left:auto}
+.fact button.on{background:var(--go-soft);color:var(--go)}
+.know{display:grid;gap:8px}
+.know details{background:var(--card);border-radius:14px;padding:0 14px}
+.know summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.know summary::-webkit-details-marker{display:none}.know summary span{font-weight:400;font-size:13px;color:var(--muted);white-space:nowrap}
+.know p{margin:0 0 14px;font-size:15px}
+
 /* mission, avatar, journey */
 :root{--stars:radial-gradient(circle at 12% 22%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 31% 68%,#fff6 0 1px,#0000 1.6px),radial-gradient(circle at 47% 14%,#fff8 0 1.2px,#0000 1.8px),radial-gradient(circle at 63% 47%,#fff5 0 1px,#0000 1.6px),radial-gradient(circle at 78% 18%,#fffa 0 1.2px,#0000 1.8px),radial-gradient(circle at 91% 74%,#fff7 0 1px,#0000 1.6px),radial-gradient(circle at 57% 89%,#fff5 0 1px,#0000 1.6px)}
 .sign,.mission:not(.done),.over{background-image:var(--stars)}
@@ -278,6 +294,7 @@ details.addcardio summary{font-weight:700;cursor:pointer}
     <div class="road" id="road"></div>
     <button class="shootsw" id="shoot"><span class="sw"></span><span><b>Shoot day</b><small id="shootTxt"></small></span></button>
     <button class="ready hidden" id="ready">Your weekly review is ready<small id="readyTxt"></small></button>
+    <div class="fact" id="fact"></div>
     <div class="mission" id="mission"></div>
     <div class="sect"><div>This week's goals</div><span id="habSub"></span></div>
     <div id="habs"></div>
@@ -306,6 +323,8 @@ details.addcardio summary{font-weight:700;cursor:pointer}
     <div class="ranks" id="ranks"></div>
     <div class="sect"><div>Flights of the year</div></div>
     <div class="badges" id="badges"></div>
+    <div class="sect"><div>What you learned</div><span id="knowN"></span></div>
+    <div class="know" id="know"></div>
   </section>
 
   <section id="tBilan" class="hidden">
@@ -346,11 +365,12 @@ details.addcardio summary{font-weight:700;cursor:pointer}
 <script src="config.js"></script>
 <script src="exercises.js"></script>
 <script src="game.js"></script>
+<script src="facts.js"></script>
 <script>
 const CFG=window.PDR_CONFIG||{}, DEMO=!!window.PDR_DEMO;
 /* Un objectif = une habitude + un nombre de fois par semaine (goal). */
 const DEFAULT_HABITS=[{key:"sport",label:"Sport",goal:3},{key:"sommeil",label:"Sleep 7h",goal:5},{key:"lecture",label:"Reading",goal:4}];
-const XP_ITEM=10, XP_SPORT=20, XP_GOAL=30, XP_WEEK=60, XP_LEVEL=300, XP_MISSION=20, XP_PASS=150;
+const XP_ITEM=10, XP_SPORT=20, XP_GOAL=30, XP_WEEK=60, XP_LEVEL=300, XP_MISSION=20, XP_FACT=5, XP_PASS=150;
 const GAME=window.PDR_GAME,{RANKS,rankOf}=GAME;
 const V2_START='2026-12-26'; // rodage jusqu'au 31 décembre, puis chaque 1er janvier repart de zéro
 const CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -372,7 +392,7 @@ const EN={'Sommeil 7h':'Sleep 7h','Lecture':'Reading'};
 const asGoals=l=>Array.isArray(l)&&l.length&&l.every(h=>Number.isInteger(h.goal))?l.map(h=>({...h,label:EN[h.label]||h.label})):structuredClone(DEFAULT_HABITS);
 let days=LS.get('pdr_days',{}), pending=LS.get('pdr_pending',{}), habits=asGoals(LS.get('pdr_habits',null));
 const REWARDS=['','A good restaurant','A new game','New gear','A trip'];
-let game=LS.get('pdr_game',{});
+let game=LS.get('pdr_game',{}), fresh_=LS.get('pdr_facts',{});
 let cur=today(), lastToday=cur, calMonth=cur.slice(0,7), bWeek=monday(cur), sb=null, user=null, draft=[];
 
 const blank=id=>({date:id,habits:{},tasks:[0,1,2].map(()=>({text:'',done:false})),weight:null});
@@ -396,7 +416,10 @@ function weekStreak(key){
   return n}
 const seasonStart=()=>{const y=today().slice(0,4)+'-01-01';return y>V2_START?y:V2_START};
 const missionDone=d=>!!(d&&d.habits&&d.habits._mission&&d.habits._mission.done);
-function dayXP(d){const sp=d.habits&&d.habits._sport;return points(d)*XP_ITEM+(sp&&sp.done?XP_SPORT:0)+(missionDone(d)?XP_MISSION:0)}
+function dayXP(d){const sp=d.habits&&d.habits._sport;return points(d)*XP_ITEM+(sp&&sp.done?XP_SPORT:0)+(missionDone(d)?XP_MISSION:0)+(factOf(d)?XP_FACT:0)}
+/* L'info du jour : celle de la base si elle existe pour cette date, sinon la bibliothèque. */
+const factOf=d=>d&&d.habits&&d.habits._fact&&d.habits._fact.t?d.habits._fact:null;
+function factFor(id){const f=fresh_[id];if(f)return f;const L=window.PDR_FACTS,n=Math.round((Date.UTC(...id.split('-').map((v,i)=>i===1?v-1:+v))-Date.UTC(2026,11,29))/864e5),[c,t,x]=L[((n%L.length)+L.length)%L.length];return{c,t,x}}
 /* Le vol du mois : le défi tourne, et baisse avec les jours de tournage. */
 function passOf(month){
   const[y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate(),ds=Array.from({length:n},(_,i)=>days[month+'-'+pad(i+1)]).filter(Boolean);
@@ -407,7 +430,7 @@ const STATS={strength:['Strength','#F0705A'],energy:['Energy','#2FA873'],mind:['
 const statOf=h=>h.stat||({sport:'strength',sommeil:'energy',lecture:'mind'}[h.key]||'mind');
 /* Une semaine tenue vaut 10 points par stat, une mission 2 : rien à saisir en plus. */
 function statPts(from,to){const o={strength:0,energy:0,mind:0};
-  Object.values(days).forEach(d=>{if(d.date<from||d.date>to)return;habits.forEach(h=>{if(d.habits[h.key]===true)o[statOf(h)]+=10/h.goal});if(missionDone(d)&&o[d.habits._mission.stat]!==undefined)o[d.habits._mission.stat]+=2});
+  Object.values(days).forEach(d=>{if(d.date<from||d.date>to)return;habits.forEach(h=>{if(d.habits[h.key]===true)o[statOf(h)]+=10/h.goal});if(missionDone(d)&&o[d.habits._mission.stat]!==undefined)o[d.habits._mission.stat]+=2;if(factOf(d))o.mind+=1});
   return o}
 function totalXP(){
   const s=seasonStart(),T=today();let xp=0;
@@ -448,6 +471,23 @@ function renderHabs(){
     if(h.key==='sport'&&on){const l=document.createElement('button');l.className='lnk';l.textContent='Log the workout details';l.onclick=()=>show('tSport');box.appendChild(l)}
   });
 }
+function renderFact(){
+  const d=get(cur),got=factOf(d),f=got||factFor(cur),el=$('fact');
+  el.innerHTML='<div class="c"><span>Learn something</span><b></b></div><h3></h3><p></p><div class="f"><button></button></div>';
+  el.querySelector('b').textContent=f.c;el.querySelector('h3').textContent=f.t;el.querySelector('p').textContent=f.x;
+  if(/^https:\/\//.test(f.u||'')){const a=document.createElement('a');a.href=f.u;a.target='_blank';a.rel='noopener';a.textContent='Read more';el.querySelector('.f').prepend(a)}
+  const b=el.querySelector('button');b.textContent=got?'Learned':'Got it, +'+XP_FACT+' XP';b.className=got?'on':'';b.setAttribute('aria-pressed',!!got);
+  b.onclick=()=>{const x=structuredClone(get(cur));if(got)delete x.habits._fact;else{x.habits._fact={c:f.c,t:f.t,x:f.x,...(f.u?{u:f.u}:{})};buzz()}commit(x)};
+}
+let knowAll=false;
+function renderKnow(){
+  const l=Object.values(days).filter(factOf).sort((a,b)=>a.date<b.date?1:-1),box=$('know');box.innerHTML='';
+  $('knowN').textContent=l.length?plural(l.length,'thing'):'';
+  if(!l.length){box.innerHTML='<p class="muted">Each fact you mark as learned is kept here.</p>';return}
+  l.slice(0,knowAll?l.length:5).forEach(d=>{const f=factOf(d),e=document.createElement('details');e.innerHTML='<summary><b></b><span></span></summary><p></p>';
+    e.querySelector('b').textContent=f.t;e.querySelector('span').textContent=f.c+', '+fmtDay(d.date,{day:'numeric',month:'short'});e.querySelector('p').textContent=f.x;box.appendChild(e)});
+  if(l.length>5&&!knowAll){const b=document.createElement('button');b.className='btn ghost';b.textContent='Show all '+l.length;b.onclick=()=>{knowAll=true;renderKnow()};box.appendChild(b)}
+}
 function renderMission(){
   const d=get(cur),mi=d.habits._mission||{},done=!!mi.done,m=GAME.missionFor(cur,mi.swap||0,levelNow(),isShoot(d)),n=done?mi.n:m.n,name=done?mi.name:m.name,art=done?mi.art:m.art,el=$('mission');
   el.className='mission'+(done?' done':'');
@@ -479,6 +519,7 @@ function renderJourney(){
       inp.onchange=()=>put({t:inp.value.trim()});inp.onkeydown=ev=>{if(ev.key==='Enter')inp.blur()};
       const c=e.querySelector('.cl');if(c)c.onclick=()=>{const g=!rw.got;put({got:g});if(g){toast('Enjoy it, you earned it');confetti()}renderJourney()}}
     box.appendChild(e)});
+  renderKnow();
   const yr=mo.slice(0,4);
   $('badges').innerHTML=GAME.PASSES.map(([n],i)=>{const k=yr+'-'+pad(i+1),w=k<=T.slice(0,7)&&passOf(k).won;return'<div class="'+(w?'won':'')+'">'+GAME.badge(i)+'<b>'+fmtDay(k+'-01',{month:'short'})+'</b>'+n+'</div>'}).join('');
 }
@@ -498,6 +539,7 @@ function renderToday(){
   const wd=parse(T).getDay(),bw=wd===0?monday(T):wd===1?addDays(T,-7):null,w=bw&&weekStats(bw);
   $('ready').classList.toggle('hidden',!(w&&w.any&&cur===T));
   if(w){$('readyTxt').textContent=w.met+' of '+w.habits.length+' goals reached';$('ready').onclick=()=>{bWeek=bw;show('tBilan')}}
+  renderFact();
   renderMission();
   renderHabs();
   renderWeightRow();
@@ -506,7 +548,7 @@ function renderWeightRow(){
   const d=get(cur),T=today();
   const lw=Object.keys(days).filter(k=>k<cur&&typeof days[k].weight==='number').sort().at(-1);
   $('wDay').textContent=cur===T?'Weight today':'Weight on '+fmtDay(cur,{day:'numeric',month:'long'});
-  $('wLast').textContent=d.weight!=null?'Saved for this day':lw?'Last: '+days[lw].weight.toFixed(1)+' kg on '+fmtDay(lw,{day:'numeric',month:'long'})+'. Once a week is enough.':'Once a week is enough.';
+  $('wLast').textContent=d.weight!=null?'Saved for this day':lw?'Last: '+days[lw].weight.toFixed(1)+' kg on '+fmtDay(lw,{day:'numeric',month:'long'})+'.':'Your first weigh-in';
   $('w').value=d.weight!=null?String(d.weight):'';
 }
 function renderBilan(){
@@ -761,6 +803,8 @@ async function pull(){
   if(st.data){habits=asGoals(st.data.habits);LS.set('pdr_habits',habits)}
   const gm=await sb.from('settings').select('game').eq('user_id',user.id).maybeSingle();
   if(LS.get('pdr_game_dirty',false))saveGame(game);else if(gm.data&&gm.data.game){game=gm.data.game;LS.set('pdr_game',game)}
+  const fx=await sb.from('facts').select('day,category,title,body,source_url').gte('day',addDays(today(),-40)).lte('day',addDays(today(),14));
+  if(fx.data){fresh_={};fx.data.forEach(v=>fresh_[v.day]={c:v.category,t:v.title,x:v.body,...(v.source_url?{u:v.source_url}:{})});LS.set('pdr_facts',fresh_)}
   renderAll();flush();
 }
 
@@ -793,7 +837,7 @@ $('saveHab').onclick=async()=>{
 };
 $('logout').onclick=async()=>{
   await flush();if(Object.keys(pending).length){toast('Some data is not synced yet. Try again with a connection.');return}
-  await sb.auth.signOut();['pdr_days','pdr_pending','pdr_habits','pdr_game','pdr_game_dirty'].forEach(k=>localStorage.removeItem(k));location.reload()};
+  await sb.auth.signOut();['pdr_days','pdr_pending','pdr_habits','pdr_game','pdr_game_dirty','pdr_facts'].forEach(k=>localStorage.removeItem(k));location.reload()};
 addEventListener('online',flush);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const T=today();if(T!==lastToday){if(cur===lastToday)cur=T;lastToday=T;bWeek=monday(T);calMonth=T.slice(0,7);renderAll()}pull()}});
 
